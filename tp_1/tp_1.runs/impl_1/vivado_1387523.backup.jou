@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:07 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Tue Mar  4 17:07:18 2025
+# Process ID: 1387523
+# Current directory: /home/m1io/mamadulamarana.bah.etu/Documents/HD/tp_1/tp_1.runs/impl_1
+# Command line: vivado -log add4.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source add4.tcl -notrace
+# Log file: /home/m1io/mamadulamarana.bah.etu/Documents/HD/tp_1/tp_1.runs/impl_1/add4.vdi
+# Journal file: /home/m1io/mamadulamarana.bah.etu/Documents/HD/tp_1/tp_1.runs/impl_1/vivado.jou
+#-----------------------------------------------------------
+source add4.tcl -notrace
