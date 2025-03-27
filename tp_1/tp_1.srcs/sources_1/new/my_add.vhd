@@ -34,13 +34,21 @@ use IEEE.STD_LOGIC_UNSIGNED.ALL;
 
 entity my_add is
     Port ( sw : in STD_LOGIC_VECTOR (15 downto 0);
-           led : out STD_LOGIC_VECTOR (15 downto 0));
+           led : out STD_LOGIC_VECTOR (15 downto 0);
+           dp : out STD_LOGIC;
+           an : out STD_LOGIC_VECTOR(3 downto 0)
+          );
 end my_add;
 
 architecture Behavioral of my_add is
 
+signal sum : STD_LOGIC_VECTOR(4 downto 0);
+
 begin
 
-    led <= ('0' & sw(3 downto 0) ) + ('0' & sw(15 downto 12) );
+    sum <= ('0' & sw(3 downto 0) ) + ('0' & sw(15 downto 12) );
+    an <= "1110";
+    dp <= NOT sum(4);
+    led(3 downto 0) <= sum(3 downto 0);
 
 end Behavioral;

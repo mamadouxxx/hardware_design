@@ -1,0 +1,1 @@
+-wto "d5b091821e464f7bb42a7c3dbd9b9ad9" --incr --debug "typical" --relax --mt "8" -L "xil_defaultlib" -L "secureip" --snapshot "calc_behav" "xil_defaultlib.calc" -log "elaborate.log" 

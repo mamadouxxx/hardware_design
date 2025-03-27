@@ -1,0 +1,8 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../tp_2.srcs/sources_1/new/calc.vhd" \
+"../../../../tp_2.srcs/sources_1/new/x7seg.vhd" \
+"../../../../tp_2.srcs/sources_1/imports/new/my_add.vhd" \
+
+# Do not sort compile order
+nosort
