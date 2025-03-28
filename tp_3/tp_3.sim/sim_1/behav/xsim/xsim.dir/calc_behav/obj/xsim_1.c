@@ -74,8 +74,8 @@ const int NumRelocateId= 14;
 void relocate(char *dp)
 {
 	iki_relocate(dp, "xsim.dir/calc_behav/xsim.reloc",  (void **)funcTab, 14);
-	iki_vhdl_file_variable_register(dp + 5784);
-	iki_vhdl_file_variable_register(dp + 5840);
+	iki_vhdl_file_variable_register(dp + 6072);
+	iki_vhdl_file_variable_register(dp + 6128);
 
 
 	/*Populate the transaction function pointer field in the whole net structure */
@@ -110,6 +110,7 @@ extern SYSTEMCLIB_IMP_DLLSPEC char** xsim_argv_copy ;
 int main(int argc, char **argv)
 {
     iki_heap_initialize("ms", "isimmm", 0, 2147483648) ;
+    iki_set_xsimdir_location_if_remapped(argc, argv)  ;
     iki_set_sv_type_file_path_name("xsim.dir/calc_behav/xsim.svtype");
     iki_set_crvs_dump_file_path_name("xsim.dir/calc_behav/xsim.crvsdump");
     void* design_handle = iki_create_design("xsim.dir/calc_behav/xsim.mem", (void *)relocate, (void *)sensitize, (void *)simulate, (void*)0, 0, isimBridge_getWdbWriter(), 0, argc, argv);

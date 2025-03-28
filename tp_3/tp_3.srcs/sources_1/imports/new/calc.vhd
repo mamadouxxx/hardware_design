@@ -32,7 +32,7 @@ use IEEE.STD_LOGIC_1164.ALL;
 --use UNISIM.VComponents.all;
 
 entity calc is
-    Port ( sw : in STD_LOGIC_VECTOR (7 downto 0);
+    Port ( sw : in STD_LOGIC_VECTOR (15 downto 0);
            btnL : in std_logic;
            btnR : in std_logic;
            btnD : in std_logic;
@@ -52,6 +52,7 @@ architecture Behavioral of calc is
     signal xor_res : std_logic_vector(3 downto 0);
     signal parite_res : std_logic_vector(3 downto 0);
     signal count1_res : std_logic_vector(3 downto 0);
+    signal print_res : std_logic_vector(1 downto 0);
 
     component my_add
         Port( data : in STD_LOGIC_VECTOR (7 downto 0);
@@ -61,12 +62,13 @@ architecture Behavioral of calc is
     
     component x7seg
         Port ( sw : in STD_LOGIC_VECTOR (3 downto 0);
+               print : in std_logic_vector(1 downto 0);
                seg_x7 : out STD_LOGIC_VECTOR (6 downto 0)
         );
     end component;
     
     component comparateur
-        Port (sw : in std_logic_vector(7 downto 0);
+        Port (sw : in std_logic_vector(15 downto 0);
               comp_r : out STD_LOGIC_VECTOR(3 downto 0)
         );
     end component;
@@ -90,13 +92,13 @@ architecture Behavioral of calc is
     end component;
     
     component parite_comp
-        Port (sw : in std_logic_vector(7 downto 0);
+        Port (sw : in std_logic_vector(15 downto 0);
               res : out std_logic_vector(3 downto 0)
         );
     end component;
     
     component count_1
-        Port (sw : in std_logic_vector(7 downto 0);
+        Port (sw : in std_logic_vector(15 downto 0);
               res : out std_logic_vector(3 downto 0)
         );
     end component;
@@ -104,7 +106,7 @@ architecture Behavioral of calc is
 begin
 
     add : my_add port map(
-        data  => sw,
+        data  => sw(7 downto 0),
         result => sum
     );
     
@@ -114,17 +116,17 @@ begin
     );
     
     or_component : or_comp port map (
-        sw => sw,
+        sw => sw(7 downto 0),
         res => or_res
     );
  
     and_component : and_comp port map (
-        sw => sw,
+        sw => sw(7 downto 0),
         res => and_res
     );
     
     xor_component : xor_comp port map (
-        sw => sw,
+        sw => sw(7 downto 0),
         res => xor_res
     );
     
@@ -145,7 +147,7 @@ begin
 --              (sw(15 downto 12) xor sw(3 downto 0)) when (btnL = '1' and btnR = '1' and btnD = '0' and btnU = '0' and btnC = '0') else
 --              "0001" when (sw(15 downto 12) = sw(3 downto 0)) and (btnD = '1' and btnU = '0' and btnC = '0') else
 --              "0000" when (sw(15 downto 12) < sw(3 downto 0) );
-    process (btnL, btnR, btnD, btnU, btnC, sw)
+    process (btnL, btnR, btnD, btnU, btnC, sw, print_res)
     begin
     if (btnL = '0' and btnR = '0' and btnD = '0' and btnU = '0' and btnC='0') then
         res <= sum(3 downto 0);
@@ -156,9 +158,17 @@ begin
     elsif (btnL = '1' and btnR = '1' and btnD = '0' and btnU = '0' and btnC = '0') then
         res <= xor_res;
     elsif (btnD = '0' and btnU = '1' and btnC = '0') then
-        res <= compare;
+        if (compare(0) = '1') then
+            print_res <= "10"; -- egaux bit à bit
+        else
+            print_res <= "11"; -- pas egaux
+        end if;
     elsif (btnD = '0' and btnU = '0' and btnC = '1') then
-        res <= parite_res;
+        if (parite_res(0) = '0') then
+            print_res <= "00";  -- Pair
+        else
+            print_res <= "01";  -- impair
+        end if;
     elsif (btnD = '1' and btnU = '0' and btnC = '0') then
         res <= count1_res;            
     end if;
@@ -166,7 +176,9 @@ begin
     end process;
     
     xseg: x7seg port map(
-        sw  => res,
+        sw  => res
+        ,
+        print => print_res,
         seg_x7 => seg
     );
 
