@@ -150,25 +150,23 @@ begin
     process (btnL, btnR, btnD, btnU, btnC, sw, print_res)
     begin
     if (btnL = '0' and btnR = '0' and btnD = '0' and btnU = '0' and btnC='0') then
+        print_res <= "00";
         res <= sum(3 downto 0);
     elsif (btnL = '0' and btnR = '1' and btnD = '0' and btnU = '0' and btnC = '0') then
+        print_res <= "00";
         res <= and_res;
     elsif (btnL = '1' and btnR = '0' and btnD = '0' and btnU = '0' and btnC = '0') then
+        print_res <= "00";
         res <= or_res;
     elsif (btnL = '1' and btnR = '1' and btnD = '0' and btnU = '0' and btnC = '0') then
+        print_res <= "00";
         res <= xor_res;
     elsif (btnD = '0' and btnU = '1' and btnC = '0') then
-        if (compare(0) = '1') then
-            print_res <= "10"; -- egaux bit à bit
-        else
-            print_res <= "11"; -- pas egaux
-        end if;
+        print_res <= "10";
+        res <= compare;
     elsif (btnD = '0' and btnU = '0' and btnC = '1') then
-        if (parite_res(0) = '0') then
-            print_res <= "00";  -- Pair
-        else
-            print_res <= "01";  -- impair
-        end if;
+        print_res <= "01";
+        res <= parite_res;
     elsif (btnD = '1' and btnU = '0' and btnC = '0') then
         res <= count1_res;            
     end if;
@@ -176,8 +174,7 @@ begin
     end process;
     
     xseg: x7seg port map(
-        sw  => res
-        ,
+        sw  => res,
         print => print_res,
         seg_x7 => seg
     );

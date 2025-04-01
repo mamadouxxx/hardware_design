@@ -1,8 +1,8 @@
-Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
--------------------------------------------------------------------------------------------------------------------------------------------------
-| Tool Version     : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
-| Date             : Fri Mar 28 02:08:00 2025
-| Host             : LAPTOP-RU5MPQFG running 64-bit major release  (build 9200)
+Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2021.1 (lin64) Build 3247384 Thu Jun 10 19:36:07 MDT 2021
+| Date             : Tue Apr  1 16:29:47 2025
+| Host             : b04p9 running 64-bit Ubuntu 22.04.5 LTS
 | Command          : report_power -file calc_power_routed.rpt -pb calc_power_summary_routed.pb -rpx calc_power_routed.rpx
 | Design           : calc
 | Device           : xc7a35tcpg236-1
@@ -10,7 +10,7 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanc
 | Grade            : commercial
 | Process          : typical
 | Characterization : Production
--------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------
 
 Power Report
 
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+----------------------------------+
-| Total On-Chip Power (W)  | 13.700 (Junction temp exceeded!) |
+| Total On-Chip Power (W)  | 15.550 (Junction temp exceeded!) |
 | Design Power Budget (W)  | Unspecified*                     |
 | Power Budget Margin (W)  | NA                               |
-| Dynamic (W)              | 13.483                           |
-| Device Static (W)        | 0.217                            |
+| Dynamic (W)              | 15.276                           |
+| Device Static (W)        | 0.274                            |
 | Effective TJA (C/W)      | 5.0                              |
-| Max Ambient (C)          | 16.5                             |
-| Junction Temperature (C) | 93.5                             |
+| Max Ambient (C)          | 7.3                              |
+| Junction Temperature (C) | 102.7                            |
 | Confidence Level         | Low                              |
 | Setting File             | ---                              |
 | Simulation Activity File | ---                              |
@@ -52,14 +52,14 @@ Table of Contents
 +----------------+-----------+----------+-----------+-----------------+
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
-| Slice Logic    |     0.347 |       65 |       --- |             --- |
-|   LUT as Logic |     0.347 |       43 |     20800 |            0.21 |
-|   Others       |     0.000 |        4 |       --- |             --- |
+| Slice Logic    |     0.340 |       71 |       --- |             --- |
+|   LUT as Logic |     0.340 |       49 |     20800 |            0.24 |
+|   Others       |     0.000 |        6 |       --- |             --- |
 |   Register     |     0.000 |        6 |     41600 |            0.01 |
-| Signals        |     0.564 |       82 |       --- |             --- |
-| I/O            |    12.572 |       48 |       106 |           45.28 |
-| Static Power   |     0.217 |          |           |                 |
-| Total          |    13.700 |          |           |                 |
+| Signals        |     0.543 |       85 |       --- |             --- |
+| I/O            |    14.393 |       48 |       106 |           45.28 |
+| Static Power   |     0.274 |          |           |                 |
+| Total          |    15.550 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 
@@ -69,16 +69,16 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     1.122 |       0.995 |      0.127 |       NA    | Unspecified | NA         |
-| Vccaux    |       1.800 |     0.484 |       0.458 |      0.026 |       NA    | Unspecified | NA         |
-| Vcco33    |       3.300 |     3.536 |       3.535 |      0.001 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     1.139 |       0.967 |      0.172 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.556 |       0.524 |      0.032 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     4.051 |       4.050 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccbram   |       1.000 |     0.003 |       0.000 |      0.003 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.005 |       0.000 |      0.005 |       NA    | Unspecified | NA         |
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
@@ -133,10 +133,11 @@ Table of Contents
 3.1 By Hierarchy
 ----------------
 
-+------+-----------+
-| Name | Power (W) |
-+------+-----------+
-| calc |    13.483 |
-+------+-----------+
++--------------------+-----------+
+| Name               | Power (W) |
++--------------------+-----------+
+| calc               |    15.276 |
+|   print_res_reg[1] |     0.009 |
++--------------------+-----------+
 
 

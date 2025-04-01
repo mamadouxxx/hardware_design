@@ -1,25 +1,13 @@
 #-----------------------------------------------------------
-# Vivado v2024.2 (64-bit)
-# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
-# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
-# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-# Start of session at: Fri Mar 28 02:04:03 2025
-# Process ID         : 11632
-# Current directory  : C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.runs/synth_1
-# Command line       : vivado.exe -log calc.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source calc.tcl
-# Log file           : C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.runs/synth_1/calc.vds
-# Journal file       : C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.runs/synth_1\vivado.jou
-# Running On         : LAPTOP-RU5MPQFG
-# Platform           : Windows Server 2016 or Windows 10
-# Operating System   : 26100
-# Processor Detail   : AMD Ryzen 5 5500U with Radeon Graphics         
-# CPU Frequency      : 2096 MHz
-# CPU Physical cores : 6
-# CPU Logical cores  : 12
-# Host memory        : 16468 MB
-# Swap memory        : 1073 MB
-# Total Virtual      : 17542 MB
-# Available Virtual  : 6797 MB
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:07 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Tue Apr  1 16:28:20 2025
+# Process ID: 1317976
+# Current directory: /home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.runs/synth_1
+# Command line: vivado -log calc.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source calc.tcl
+# Log file: /home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.runs/synth_1/calc.vds
+# Journal file: /home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.runs/synth_1/vivado.jou
 #-----------------------------------------------------------
 source calc.tcl -notrace
 Command: synth_design -top calc -part xc7a35tcpg236-1
@@ -27,144 +15,113 @@ Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
 INFO: [Device 21-403] Loading part xc7a35tcpg236-1
-INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 9088
+INFO: [Synth 8-7075] Helper process launched with PID 1318033
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 990.059 ; gain = 466.863
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2448.441 ; gain = 0.000 ; free physical = 1782 ; free virtual = 11753
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-638] synthesizing module 'calc' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:46]
-INFO: [Synth 8-3491] module 'my_add' declared at 'C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/my_add.vhd:35' bound to instance 'add' of component 'my_add' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:108]
-INFO: [Synth 8-638] synthesizing module 'my_add' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/my_add.vhd:41]
-INFO: [Synth 8-256] done synthesizing module 'my_add' (0#1) [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/my_add.vhd:41]
-INFO: [Synth 8-3491] module 'comparateur' declared at 'C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/comparateur.vhd:34' bound to instance 'comp' of component 'comparateur' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:113]
-INFO: [Synth 8-638] synthesizing module 'comparateur' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/comparateur.vhd:40]
-INFO: [Synth 8-256] done synthesizing module 'comparateur' (0#1) [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/comparateur.vhd:40]
-INFO: [Synth 8-3491] module 'or_comp' declared at 'C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/or_comp.vhd:34' bound to instance 'or_component' of component 'or_comp' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:118]
-INFO: [Synth 8-638] synthesizing module 'or_comp' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/or_comp.vhd:40]
-INFO: [Synth 8-256] done synthesizing module 'or_comp' (0#1) [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/or_comp.vhd:40]
-INFO: [Synth 8-3491] module 'and_comp' declared at 'C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/and_comp.vhd:34' bound to instance 'and_component' of component 'and_comp' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:123]
-INFO: [Synth 8-638] synthesizing module 'and_comp' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/and_comp.vhd:40]
-INFO: [Synth 8-256] done synthesizing module 'and_comp' (0#1) [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/and_comp.vhd:40]
-INFO: [Synth 8-3491] module 'xor_comp' declared at 'C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/xor_comp.vhd:34' bound to instance 'xor_component' of component 'xor_comp' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:128]
-INFO: [Synth 8-638] synthesizing module 'xor_comp' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/xor_comp.vhd:40]
-INFO: [Synth 8-256] done synthesizing module 'xor_comp' (0#1) [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/xor_comp.vhd:40]
-INFO: [Synth 8-3491] module 'parite_comp' declared at 'C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/parite_comp.vhd:34' bound to instance 'parite_component' of component 'parite_comp' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:133]
-INFO: [Synth 8-638] synthesizing module 'parite_comp' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/parite_comp.vhd:40]
-INFO: [Synth 8-256] done synthesizing module 'parite_comp' (0#1) [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/parite_comp.vhd:40]
-INFO: [Synth 8-3491] module 'count_1' declared at 'C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/count_1.vhd:34' bound to instance 'count1_comp' of component 'count_1' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:138]
-INFO: [Synth 8-638] synthesizing module 'count_1' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/count_1.vhd:39]
-INFO: [Synth 8-256] done synthesizing module 'count_1' (0#1) [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/new/count_1.vhd:39]
-WARNING: [Synth 8-614] signal 'sum' is read in the process but is not in the sensitivity list [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
-WARNING: [Synth 8-614] signal 'and_res' is read in the process but is not in the sensitivity list [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
-WARNING: [Synth 8-614] signal 'or_res' is read in the process but is not in the sensitivity list [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
-WARNING: [Synth 8-614] signal 'xor_res' is read in the process but is not in the sensitivity list [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
-WARNING: [Synth 8-614] signal 'compare' is read in the process but is not in the sensitivity list [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
-WARNING: [Synth 8-614] signal 'parite_res' is read in the process but is not in the sensitivity list [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
-WARNING: [Synth 8-614] signal 'count1_res' is read in the process but is not in the sensitivity list [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
-INFO: [Synth 8-3491] module 'x7seg' declared at 'C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/x7seg.vhd:34' bound to instance 'xseg' of component 'x7seg' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:178]
-INFO: [Synth 8-638] synthesizing module 'x7seg' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/x7seg.vhd:40]
-INFO: [Synth 8-226] default block is never used [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/x7seg.vhd:46]
-INFO: [Synth 8-256] done synthesizing module 'x7seg' (0#1) [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/x7seg.vhd:40]
-INFO: [Synth 8-256] done synthesizing module 'calc' (0#1) [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:46]
-WARNING: [Synth 8-3917] design calc has port an[3] driven by constant 1
-WARNING: [Synth 8-3917] design calc has port an[2] driven by constant 1
-WARNING: [Synth 8-3917] design calc has port an[1] driven by constant 1
-WARNING: [Synth 8-3917] design calc has port an[0] driven by constant 0
-WARNING: [Synth 8-7129] Port sw[3] in module x7seg is either unconnected or has no load
-WARNING: [Synth 8-7129] Port sw[2] in module x7seg is either unconnected or has no load
-WARNING: [Synth 8-7129] Port sw[1] in module x7seg is either unconnected or has no load
-WARNING: [Synth 8-7129] Port sw[0] in module x7seg is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[15] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[14] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[13] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[12] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[11] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[10] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[9] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[8] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[7] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[6] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[5] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port result[4] in module my_add is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[15] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[14] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[13] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[12] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[11] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[10] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[9] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[8] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[7] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[6] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[5] in module calc is either unconnected or has no load
+INFO: [Synth 8-638] synthesizing module 'calc' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:46]
+INFO: [Synth 8-3491] module 'my_add' declared at '/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/my_add.vhd:35' bound to instance 'add' of component 'my_add' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:108]
+INFO: [Synth 8-638] synthesizing module 'my_add' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/my_add.vhd:41]
+INFO: [Synth 8-256] done synthesizing module 'my_add' (1#1) [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/my_add.vhd:41]
+INFO: [Synth 8-3491] module 'comparateur' declared at '/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/comparateur.vhd:34' bound to instance 'comp' of component 'comparateur' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:113]
+INFO: [Synth 8-638] synthesizing module 'comparateur' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/comparateur.vhd:40]
+INFO: [Synth 8-256] done synthesizing module 'comparateur' (2#1) [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/comparateur.vhd:40]
+INFO: [Synth 8-3491] module 'or_comp' declared at '/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/or_comp.vhd:34' bound to instance 'or_component' of component 'or_comp' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:118]
+INFO: [Synth 8-638] synthesizing module 'or_comp' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/or_comp.vhd:40]
+INFO: [Synth 8-256] done synthesizing module 'or_comp' (3#1) [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/or_comp.vhd:40]
+INFO: [Synth 8-3491] module 'and_comp' declared at '/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/and_comp.vhd:34' bound to instance 'and_component' of component 'and_comp' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:123]
+INFO: [Synth 8-638] synthesizing module 'and_comp' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/and_comp.vhd:40]
+INFO: [Synth 8-256] done synthesizing module 'and_comp' (4#1) [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/and_comp.vhd:40]
+INFO: [Synth 8-3491] module 'xor_comp' declared at '/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/xor_comp.vhd:34' bound to instance 'xor_component' of component 'xor_comp' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:128]
+INFO: [Synth 8-638] synthesizing module 'xor_comp' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/xor_comp.vhd:40]
+INFO: [Synth 8-256] done synthesizing module 'xor_comp' (5#1) [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/xor_comp.vhd:40]
+INFO: [Synth 8-3491] module 'parite_comp' declared at '/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/parite_comp.vhd:34' bound to instance 'parite_component' of component 'parite_comp' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:133]
+INFO: [Synth 8-638] synthesizing module 'parite_comp' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/parite_comp.vhd:40]
+INFO: [Synth 8-256] done synthesizing module 'parite_comp' (6#1) [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/parite_comp.vhd:40]
+INFO: [Synth 8-3491] module 'count_1' declared at '/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/count_1.vhd:34' bound to instance 'count1_comp' of component 'count_1' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:138]
+INFO: [Synth 8-638] synthesizing module 'count_1' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/count_1.vhd:39]
+INFO: [Synth 8-256] done synthesizing module 'count_1' (7#1) [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/new/count_1.vhd:39]
+WARNING: [Synth 8-614] signal 'sum' is read in the process but is not in the sensitivity list [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
+WARNING: [Synth 8-614] signal 'and_res' is read in the process but is not in the sensitivity list [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
+WARNING: [Synth 8-614] signal 'or_res' is read in the process but is not in the sensitivity list [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
+WARNING: [Synth 8-614] signal 'xor_res' is read in the process but is not in the sensitivity list [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
+WARNING: [Synth 8-614] signal 'compare' is read in the process but is not in the sensitivity list [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
+WARNING: [Synth 8-614] signal 'parite_res' is read in the process but is not in the sensitivity list [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
+WARNING: [Synth 8-614] signal 'count1_res' is read in the process but is not in the sensitivity list [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:150]
+INFO: [Synth 8-3491] module 'x7seg' declared at '/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/x7seg.vhd:34' bound to instance 'xseg' of component 'x7seg' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:176]
+INFO: [Synth 8-638] synthesizing module 'x7seg' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/x7seg.vhd:40]
+INFO: [Synth 8-226] default block is never used [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/x7seg.vhd:44]
+INFO: [Synth 8-226] default block is never used [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/x7seg.vhd:46]
+INFO: [Synth 8-256] done synthesizing module 'x7seg' (8#1) [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/x7seg.vhd:40]
+INFO: [Synth 8-256] done synthesizing module 'calc' (9#1) [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:46]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 1096.953 ; gain = 573.758
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2448.441 ; gain = 0.000 ; free physical = 913 ; free virtual = 10886
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 1096.953 ; gain = 573.758
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2448.441 ; gain = 0.000 ; free physical = 912 ; free virtual = 10884
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 1096.953 ; gain = 573.758
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2448.441 ; gain = 0.000 ; free physical = 912 ; free virtual = 10884
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1096.953 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2448.441 ; gain = 0.000 ; free physical = 907 ; free virtual = 10879
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
-Parsing XDC File [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]
-Finished Parsing XDC File [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]
-INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/calc_propImpl.xdc].
+Parsing XDC File [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]
+Finished Parsing XDC File [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/calc_propImpl.xdc].
 Resolution: To avoid this warning, move constraints listed in [.Xil/calc_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1127.160 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2496.309 ; gain = 0.000 ; free physical = 1673 ; free virtual = 11637
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1127.160 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2496.309 ; gain = 0.000 ; free physical = 1672 ; free virtual = 11636
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 1127.160 ; gain = 603.965
+Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1734 ; free virtual = 11699
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a35tcpg236-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 1127.160 ; gain = 603.965
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1734 ; free virtual = 11699
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 1127.160 ; gain = 603.965
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1734 ; free virtual = 11698
 ---------------------------------------------------------------------------------
-WARNING: [Synth 8-327] inferring latch for variable 'res_reg' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:153]
-WARNING: [Synth 8-327] inferring latch for variable 'print_res_reg' [C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/calc.vhd:162]
+WARNING: [Synth 8-327] inferring latch for variable 'res_reg' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:154]
+WARNING: [Synth 8-327] inferring latch for variable 'print_res_reg' [/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.srcs/sources_1/imports/new/calc.vhd:153]
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:34 ; elapsed = 00:00:38 . Memory (MB): peak = 1127.160 ; gain = 603.965
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1730 ; free virtual = 11685
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
 ---------------------------------------------------------------------------------
 Detailed RTL Component Info : 
 +---Adders : 
-	   2 Input   32 Bit       Adders := 1     
 	  15 Input   32 Bit       Adders := 1     
 	   2 Input    4 Bit       Adders := 1     
+	   2 Input    3 Bit       Adders := 1     
 +---XORs : 
 	   2 Input      4 Bit         XORs := 1     
 	  16 Input      1 Bit         XORs := 1     
 +---Muxes : 
-	   2 Input   32 Bit        Muxes := 1     
-	   4 Input    7 Bit        Muxes := 1     
+	  19 Input    7 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 1     
 	   2 Input    2 Bit        Muxes := 1     
-	   3 Input    2 Bit        Muxes := 1     
-	   5 Input    1 Bit        Muxes := 1     
-	   2 Input    1 Bit        Muxes := 1     
+	   6 Input    2 Bit        Muxes := 1     
+	   7 Input    1 Bit        Muxes := 1     
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -180,44 +137,26 @@ Finished Part Resource Summary
 ---------------------------------------------------------------------------------
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
-WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
-WARNING: [Synth 8-3917] design calc has port an[3] driven by constant 1
-WARNING: [Synth 8-3917] design calc has port an[2] driven by constant 1
-WARNING: [Synth 8-3917] design calc has port an[1] driven by constant 1
-WARNING: [Synth 8-3917] design calc has port an[0] driven by constant 0
-WARNING: [Synth 8-3917] design calc has port seg[3] driven by constant 1
-WARNING: [Synth 8-7129] Port led[15] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[14] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[13] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[12] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[11] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[10] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[9] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[8] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[7] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[6] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[5] in module calc is either unconnected or has no load
-WARNING: [Synth 8-7129] Port led[4] in module calc is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:39 ; elapsed = 00:00:43 . Memory (MB): peak = 1150.438 ; gain = 627.242
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1717 ; free virtual = 11675
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:53 ; elapsed = 00:00:58 . Memory (MB): peak = 1293.121 ; gain = 769.926
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1594 ; free virtual = 11552
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:53 ; elapsed = 00:00:58 . Memory (MB): peak = 1293.121 ; gain = 769.926
+Finished Timing Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1593 ; free virtual = 11551
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:53 ; elapsed = 00:00:58 . Memory (MB): peak = 1307.027 ; gain = 783.832
+Finished Technology Mapping : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1591 ; free virtual = 11549
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -235,37 +174,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:01:03 ; elapsed = 00:01:09 . Memory (MB): peak = 1519.746 ; gain = 996.551
+Finished IO Insertion : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1594 ; free virtual = 11552
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:01:03 ; elapsed = 00:01:09 . Memory (MB): peak = 1519.746 ; gain = 996.551
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1594 ; free virtual = 11552
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:03 ; elapsed = 00:01:09 . Memory (MB): peak = 1519.746 ; gain = 996.551
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1594 ; free virtual = 11552
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:01:03 ; elapsed = 00:01:09 . Memory (MB): peak = 1519.746 ; gain = 996.551
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1594 ; free virtual = 11552
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:01:03 ; elapsed = 00:01:09 . Memory (MB): peak = 1519.746 ; gain = 996.551
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1594 ; free virtual = 11552
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:01:03 ; elapsed = 00:01:09 . Memory (MB): peak = 1519.746 ; gain = 996.551
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1594 ; free virtual = 11552
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -281,39 +220,42 @@ Report Cell Usage:
 +------+------+------+
 |      |Cell  |Count |
 +------+------+------+
-|1     |LUT2  |     6|
-|2     |LUT3  |    13|
-|3     |LUT4  |     7|
-|4     |LUT5  |    10|
-|5     |LUT6  |    19|
-|6     |LD    |     6|
-|7     |IBUF  |    21|
-|8     |OBUF  |    15|
-|9     |OBUFT |    12|
+|1     |LUT2  |     5|
+|2     |LUT3  |    12|
+|3     |LUT4  |     3|
+|4     |LUT5  |     4|
+|5     |LUT6  |    33|
+|6     |LD    |     4|
+|7     |LDC   |     1|
+|8     |LDCP  |     1|
+|9     |IBUF  |    21|
+|10    |OBUF  |    15|
+|11    |OBUFT |    12|
 +------+------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:01:03 ; elapsed = 00:01:09 . Memory (MB): peak = 1519.746 ; gain = 996.551
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1594 ; free virtual = 11552
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 20 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:44 ; elapsed = 00:01:05 . Memory (MB): peak = 1519.746 ; gain = 966.344
-Synthesis Optimization Complete : Time (s): cpu = 00:01:04 ; elapsed = 00:01:09 . Memory (MB): peak = 1519.746 ; gain = 996.551
+Synthesis finished with 0 errors, 0 critical warnings and 2 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 2496.309 ; gain = 0.000 ; free physical = 1647 ; free virtual = 11605
+Synthesis Optimization Complete : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2496.309 ; gain = 47.867 ; free physical = 1647 ; free virtual = 11605
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1519.746 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2496.309 ; gain = 0.000 ; free physical = 1741 ; free virtual = 11699
 INFO: [Netlist 29-17] Analyzing 6 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1519.746 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2496.309 ; gain = 0.000 ; free physical = 1680 ; free virtual = 11638
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 6 instances were transformed.
-  LD => LDCE: 6 instances
+  LD => LDCE: 4 instances
+  LDC => LDCE: 1 instance 
+  LDCP => LDCP (GND, LDCE, LUT3(x2), VCC): 1 instance 
 
-Synth Design complete | Checksum: 584ce805
+Synth Design complete, checksum: 3f380149
 INFO: [Common 17-83] Releasing license: Synthesis
-42 Infos, 58 Warnings, 0 Critical Warnings and 0 Errors encountered.
+43 Infos, 9 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:01:12 ; elapsed = 00:01:24 . Memory (MB): peak = 1519.746 ; gain = 1190.328
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1519.746 ; gain = 0.000
-INFO: [Common 17-1381] The checkpoint 'C:/Users/mamad/INFO/hardware_design/tp_3/tp_3.runs/synth_1/calc.dcp' has been generated.
-INFO: [Vivado 12-24828] Executing command : report_utilization -file calc_utilization_synth.rpt -pb calc_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Fri Mar 28 02:05:38 2025...
+synth_design: Time (s): cpu = 00:00:20 ; elapsed = 00:00:17 . Memory (MB): peak = 2496.309 ; gain = 48.023 ; free physical = 1818 ; free virtual = 11776
+INFO: [Common 17-1381] The checkpoint '/home/m1io/mamadulamarana.bah.etu/Documents/HD/hardware_design/tp_3.runs/synth_1/calc.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file calc_utilization_synth.rpt -pb calc_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Apr  1 16:28:44 2025...
