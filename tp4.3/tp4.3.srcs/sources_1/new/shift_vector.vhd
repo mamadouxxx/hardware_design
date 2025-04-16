@@ -55,13 +55,16 @@ begin
             -- la collision avec les switch.
             if (temp and sw) /= x"0000" then
                 droite_gauche := not droite_gauche;
+            elsif (temp(0)='1') then
+                droite_gauche := "0"; -- Repart à droite
+            elsif (temp(15)='1') then
+                droite_gauche := "1"; -- Repart à gauche
             end if;
             
-            if droite_gauche = "0" or temp(15) = "1" then
+            if droite_gauche = "0" then
                 temp <= temp(14 downto 0) & temp(15);  -- Rotation à droite (bit le plus à droite devient le plus à gauche)
-            elsif droite_gauche = "0" or temp(0) = "1" then
-                temp <= temp(0) & temp(15 downto 1);
-            end if;
+            else
+                temp <= temp(0) & temp(15 downto 1);   -- Rotation à gauche
             end if;
         end if;
     end process;
