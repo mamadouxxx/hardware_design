@@ -1,0 +1,51 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Wed Apr 16 02:15:16 2025
+# Process ID         : 12756
+# Current directory  : C:/Users/mamad/INFO/hardware_design/tp4.3/tp4.3.runs/synth_1
+# Command line       : vivado.exe -log chenillard.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source chenillard.tcl
+# Log file           : C:/Users/mamad/INFO/hardware_design/tp4.3/tp4.3.runs/synth_1/chenillard.vds
+# Journal file       : C:/Users/mamad/INFO/hardware_design/tp4.3/tp4.3.runs/synth_1\vivado.jou
+# Running On         : LAPTOP-RU5MPQFG
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26100
+# Processor Detail   : AMD Ryzen 5 5500U with Radeon Graphics         
+# CPU Frequency      : 2096 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 16468 MB
+# Swap memory        : 1073 MB
+# Total Virtual      : 17542 MB
+# Available Virtual  : 8040 MB
+#-----------------------------------------------------------
+source chenillard.tcl -notrace
+Command: synth_design -top chenillard -part xc7a35tcpg236-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 15916
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 990.695 ; gain = 466.809
+---------------------------------------------------------------------------------
+ERROR: [Synth 8-9493] found '0' definitions of operator "=", cannot determine exact overloaded matching definition for "=" [C:/Users/mamad/INFO/hardware_design/tp4.3/tp4.3.srcs/sources_1/new/shift_vector.vhd:60]
+ERROR: [Synth 8-944] 0 definitions of operator "or" match here [C:/Users/mamad/INFO/hardware_design/tp4.3/tp4.3.srcs/sources_1/new/shift_vector.vhd:60]
+ERROR: [Synth 8-9493] found '0' definitions of operator "=", cannot determine exact overloaded matching definition for "=" [C:/Users/mamad/INFO/hardware_design/tp4.3/tp4.3.srcs/sources_1/new/shift_vector.vhd:58]
+ERROR: [Synth 8-944] 0 definitions of operator "or" match here [C:/Users/mamad/INFO/hardware_design/tp4.3/tp4.3.srcs/sources_1/new/shift_vector.vhd:58]
+INFO: [Synth 8-11252] unit 'behavioral' is ignored due to previous errors [C:/Users/mamad/INFO/hardware_design/tp4.3/tp4.3.srcs/sources_1/new/shift_vector.vhd:69]
+INFO: [Synth 8-10443] VHDL file 'C:/Users/mamad/INFO/hardware_design/tp4.3/tp4.3.srcs/sources_1/new/shift_vector.vhd' is ignored due to errors
+ERROR: [Synth 8-12189] Failed to read vhdl 'C:/Users/mamad/INFO/hardware_design/tp4.3/tp4.3.srcs/sources_1/new/shift_vector.vhd'
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1087.875 ; gain = 563.988
+---------------------------------------------------------------------------------
+RTL Elaboration failed
+INFO: [Common 17-83] Releasing license: Synthesis
+8 Infos, 0 Warnings, 0 Critical Warnings and 6 Errors encountered.
+synth_design failed
+ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details
+INFO: [Common 17-206] Exiting Vivado at Wed Apr 16 02:15:32 2025...
