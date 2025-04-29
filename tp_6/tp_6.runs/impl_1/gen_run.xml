@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="impl_1" LaunchPart="xc7a35tcpg236-1" LaunchTime="1745921097">
+  <File Type="PA-TCL" Name="top_afficheur.tcl"/>
+  <File Type="REPORTS-TCL" Name="top_afficheur_reports.tcl"/>
+  <File Type="INIT-TIMING" Name="top_afficheur_timing_summary_init.rpt"/>
+  <File Type="OPT-DCP" Name="top_afficheur_opt.dcp"/>
+  <File Type="OPT-DRC" Name="top_afficheur_drc_opted.rpt"/>
+  <File Type="OPT-METHODOLOGY-DRC" Name="top_afficheur_methodology_drc_opted.rpt"/>
+  <File Type="OPT-HWDEF" Name="top_afficheur.hwdef"/>
+  <File Type="OPT-TIMING" Name="top_afficheur_timing_summary_opted.rpt"/>
+  <File Type="OPT-RQA-PB" Name="top_afficheur_rqa_opted.pb"/>
+  <File Type="PWROPT-DCP" Name="top_afficheur_pwropt.dcp"/>
+  <File Type="PWROPT-DRC" Name="top_afficheur_drc_pwropted.rpt"/>
+  <File Type="PWROPT-TIMING" Name="top_afficheur_timing_summary_pwropted.rpt"/>
+  <File Type="PLACE-DCP" Name="top_afficheur_placed.dcp"/>
+  <File Type="PLACE-IO" Name="top_afficheur_io_placed.rpt"/>
+  <File Type="PLACE-CLK" Name="top_afficheur_clock_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL" Name="top_afficheur_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL-PB" Name="top_afficheur_utilization_placed.pb"/>
+  <File Type="PLACE-CTRL" Name="top_afficheur_control_sets_placed.rpt"/>
+  <File Type="PLACE-SIMILARITY" Name="top_afficheur_incremental_reuse_placed.rpt"/>
+  <File Type="PLACE-PRE-SIMILARITY" Name="top_afficheur_incremental_reuse_pre_placed.rpt"/>
+  <File Type="PLACE-TIMING" Name="top_afficheur_timing_summary_placed.rpt"/>
+  <File Type="PLACE-RQA-PB" Name="top_afficheur_rqa_placed.pb"/>
+  <File Type="POSTPLACE-PWROPT-DCP" Name="top_afficheur_postplace_pwropt.dcp"/>
+  <File Type="POSTPLACE-PWROPT-TIMING" Name="top_afficheur_timing_summary_postplace_pwropted.rpt"/>
+  <File Type="PHYSOPT-DCP" Name="top_afficheur_physopt.dcp"/>
+  <File Type="PHYSOPT-DRC" Name="top_afficheur_drc_physopted.rpt"/>
+  <File Type="PHYSOPT-TIMING" Name="top_afficheur_timing_summary_physopted.rpt"/>
+  <File Type="ROUTE-ERROR-DCP" Name="top_afficheur_routed_error.dcp"/>
+  <File Type="ROUTE-DCP" Name="top_afficheur_routed.dcp"/>
+  <File Type="ROUTE-BLACKBOX-DCP" Name="top_afficheur_routed_bb.dcp"/>
+  <File Type="ROUTE-DRC" Name="top_afficheur_drc_routed.rpt"/>
+  <File Type="ROUTE-DRC-PB" Name="top_afficheur_drc_routed.pb"/>
+  <File Type="ROUTE-DRC-RPX" Name="top_afficheur_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC" Name="top_afficheur_methodology_drc_routed.rpt"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="top_afficheur_methodology_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="top_afficheur_methodology_drc_routed.pb"/>
+  <File Type="ROUTE-PWR" Name="top_afficheur_power_routed.rpt"/>
+  <File Type="ROUTE-PWR-SUM" Name="top_afficheur_power_summary_routed.pb"/>
+  <File Type="ROUTE-PWR-RPX" Name="top_afficheur_power_routed.rpx"/>
+  <File Type="ROUTE-STATUS" Name="top_afficheur_route_status.rpt"/>
+  <File Type="ROUTE-STATUS-PB" Name="top_afficheur_route_status.pb"/>
+  <File Type="ROUTE-TIMINGSUMMARY" Name="top_afficheur_timing_summary_routed.rpt"/>
+  <File Type="ROUTE-TIMING-PB" Name="top_afficheur_timing_summary_routed.pb"/>
+  <File Type="ROUTE-TIMING-RPX" Name="top_afficheur_timing_summary_routed.rpx"/>
+  <File Type="ROUTE-SIMILARITY" Name="top_afficheur_incremental_reuse_routed.rpt"/>
+  <File Type="ROUTE-CLK" Name="top_afficheur_clock_utilization_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW" Name="top_afficheur_bus_skew_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW-PB" Name="top_afficheur_bus_skew_routed.pb"/>
+  <File Type="ROUTE-BUS-SKEW-RPX" Name="top_afficheur_bus_skew_routed.rpx"/>
+  <File Type="ROUTE-RQS-PB" Name="top_afficheur_rqs_routed.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-DCP" Name="top_afficheur_postroute_physopt.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="top_afficheur_postroute_physopt_bb.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="top_afficheur_timing_summary_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="top_afficheur_timing_summary_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="top_afficheur_timing_summary_postroute_physopted.rpx"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="top_afficheur_bus_skew_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="top_afficheur_bus_skew_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="top_afficheur_bus_skew_postroute_physopted.rpx"/>
+  <File Type="BG-BIT" Name="top_afficheur.bit"/>
+  <File Type="BG-BIN" Name="top_afficheur.bin"/>
+  <File Type="BITSTR-MSK" Name="top_afficheur.msk"/>
+  <File Type="BITSTR-RBT" Name="top_afficheur.rbt"/>
+  <File Type="BITSTR-NKY" Name="top_afficheur.nky"/>
+  <File Type="BITSTR-BMM" Name="top_afficheur_bd.bmm"/>
+  <File Type="BITSTR-MMI" Name="top_afficheur.mmi"/>
+  <File Type="PDI-FILE" Name="top_afficheur.pdi"/>
+  <File Type="BOOT-PDI-FILE" Name="top_afficheur_boot.pdi"/>
+  <File Type="PL-PDI-FILE" Name="top_afficheur_pld.pdi"/>
+  <File Type="RCFI_FILE" Name="top_afficheur.rcfi"/>
+  <File Type="CFI_FILE" Name="top_afficheur.cfi"/>
+  <File Type="RNPI_FILE" Name="top_afficheur.rnpi"/>
+  <File Type="NPI_FILE" Name="top_afficheur.npi"/>
+  <File Type="RBD_FILE" Name="top_afficheur.rbd"/>
+  <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
+  <File Type="BITSTR-LTX" Name="top_afficheur.ltx"/>
+  <File Type="BITSTR-SYSDEF" Name="top_afficheur.sysdef"/>
+  <File Type="BG-BGN" Name="top_afficheur.bgn"/>
+  <File Type="BG-DRC" Name="top_afficheur.drc"/>
+  <File Type="RDI-RDI" Name="top_afficheur.vdi"/>
+  <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
+  <File Type="ROUTE-RQS" Name="top_afficheur_routed.rqs"/>
+  <File Type="POSTROUTE-PHYSOPT-RQS" Name="top_afficheur_postroute_physopted.rqs"/>
+  <File Type="ROUTE-RQS-RPT" Name="route_report_qor_suggestions_0.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-RQS-RPT" Name="postroute_physopt_report_qor_suggestions_0.rpt"/>
+  <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
+    <Filter Type="Srcs"/>
+    <File Path="$PSRCDIR/sources_1/imports/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/Enable190.vhd">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../tp5_n/tp5_n.srcs/sources_1/new/Enable190.vhd"/>
+        <Attr Name="ImportTime" Val="1745867194"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/afficheur_16.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/hardware_design/tp_3/tp_3.srcs/sources_1/imports/new/x7seg.vhd">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../tp_3/tp_3.srcs/sources_1/imports/new/x7seg.vhd"/>
+        <Attr Name="ImportTime" Val="1744632998"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/top_afficheur.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/anti_rebond.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../tp5_n/tp5_n.srcs/sources_1/new/anti_rebond.vhd"/>
+        <Attr Name="ImportTime" Val="1745865959"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="DesignMode" Val="RTL"/>
+      <Option Name="TopModule" Val="top_afficheur"/>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
+    <Filter Type="Constrs"/>
+    <File Path="$PSRCDIR/constrs_1/imports/Downloads/Basys3_Master.xdc">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../tp5_n/tp5_n.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc"/>
+        <Attr Name="ImportTime" Val="1745865959"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="ConstrsType" Val="XDC"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
+    <Filter Type="Utils"/>
+    <File Path="$PSRCDIR/utils_1/imports/synth_1/top_afficheur.dcp">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedInSteps" Val="synth_1"/>
+        <Attr Name="AutoDcp" Val="1"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024">
+      <Desc>Default settings for Implementation.</Desc>
+    </StratHandle>
+    <Step Id="init_design"/>
+    <Step Id="opt_design"/>
+    <Step Id="power_opt_design"/>
+    <Step Id="place_design"/>
+    <Step Id="post_place_power_opt_design"/>
+    <Step Id="phys_opt_design"/>
+    <Step Id="route_design"/>
+    <Step Id="post_route_phys_opt_design"/>
+    <Step Id="write_bitstream"/>
+  </Strategy>
+</GenRun>

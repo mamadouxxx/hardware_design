@@ -1,0 +1,257 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Tue Apr 29 11:01:00 2025
+# Process ID         : 7304
+# Current directory  : C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.runs/synth_1
+# Command line       : vivado.exe -log digi_code.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source digi_code.tcl
+# Log file           : C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.runs/synth_1/digi_code.vds
+# Journal file       : C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.runs/synth_1\vivado.jou
+# Running On         : LAPTOP-RU5MPQFG
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26100
+# Processor Detail   : AMD Ryzen 5 5500U with Radeon Graphics         
+# CPU Frequency      : 2096 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 16468 MB
+# Swap memory        : 1073 MB
+# Total Virtual      : 17542 MB
+# Available Virtual  : 8688 MB
+#-----------------------------------------------------------
+source digi_code.tcl -notrace
+Command: synth_design -top digi_code -part xc7a35tcpg236-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 10712
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 989.836 ; gain = 466.688
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'digi_code' [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/digi_code.vhd:45]
+INFO: [Synth 8-3491] module 'clkdiv' declared at 'C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/Enable190.vhd:34' bound to instance 'clk_divide' of component 'clkdiv' [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/digi_code.vhd:77]
+INFO: [Synth 8-638] synthesizing module 'clkdiv' [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/Enable190.vhd:42]
+INFO: [Synth 8-256] done synthesizing module 'clkdiv' (0#1) [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/Enable190.vhd:42]
+INFO: [Synth 8-3491] module 'anti_rebond' declared at 'C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/anti_rebond.vhd:34' bound to instance 'btn2_pulse' of component 'anti_rebond' [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/digi_code.vhd:84]
+INFO: [Synth 8-638] synthesizing module 'anti_rebond' [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/anti_rebond.vhd:42]
+INFO: [Synth 8-256] done synthesizing module 'anti_rebond' (0#1) [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/anti_rebond.vhd:42]
+INFO: [Synth 8-3491] module 'anti_rebond' declared at 'C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/anti_rebond.vhd:34' bound to instance 'btn1_pulse' of component 'anti_rebond' [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/digi_code.vhd:91]
+INFO: [Synth 8-3491] module 'anti_rebond' declared at 'C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/anti_rebond.vhd:34' bound to instance 'btn3_pulse' of component 'anti_rebond' [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/digi_code.vhd:98]
+INFO: [Synth 8-3491] module 'anti_rebond' declared at 'C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/anti_rebond.vhd:34' bound to instance 'btn0_pulse' of component 'anti_rebond' [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/digi_code.vhd:105]
+INFO: [Synth 8-3491] module 'anti_rebond' declared at 'C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/anti_rebond.vhd:34' bound to instance 'btnReset_pulse' of component 'anti_rebond' [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/digi_code.vhd:112]
+WARNING: [Synth 8-614] signal 'sw' is read in the process but is not in the sensitivity list [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/digi_code.vhd:160]
+WARNING: [Synth 8-614] signal 'btnC_pulse' is read in the process but is not in the sensitivity list [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/digi_code.vhd:160]
+INFO: [Synth 8-256] done synthesizing module 'digi_code' (0#1) [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/sources_1/new/digi_code.vhd:45]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1095.094 ; gain = 571.945
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1095.094 ; gain = 571.945
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1095.094 ; gain = 571.945
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1095.094 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]
+Finished Parsing XDC File [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/digi_code_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/digi_code_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1179.812 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1179.812 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1179.812 ; gain = 656.664
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1179.812 ; gain = 656.664
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1179.812 ; gain = 656.664
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'digi_code'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                      s0 |                              000 |                              000
+                      s1 |                              001 |                              001
+                      s2 |                              010 |                              010
+                      s3 |                              011 |                              011
+                   opend |                              100 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'digi_code'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 1179.812 ; gain = 656.664
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   24 Bit       Adders := 1     
++---Registers : 
+	                6 Bit    Registers := 5     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   5 Input    3 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 4     
+	   2 Input    2 Bit        Muxes := 3     
+	   3 Input    2 Bit        Muxes := 1     
+	   5 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1179.812 ; gain = 656.664
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:33 ; elapsed = 00:00:35 . Memory (MB): peak = 1291.324 ; gain = 768.176
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:33 ; elapsed = 00:00:35 . Memory (MB): peak = 1301.020 ; gain = 777.871
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:33 ; elapsed = 00:00:35 . Memory (MB): peak = 1310.574 ; gain = 787.426
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:43 ; elapsed = 00:00:46 . Memory (MB): peak = 1517.348 ; gain = 994.199
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:43 ; elapsed = 00:00:46 . Memory (MB): peak = 1517.348 ; gain = 994.199
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:43 ; elapsed = 00:00:46 . Memory (MB): peak = 1517.348 ; gain = 994.199
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:43 ; elapsed = 00:00:46 . Memory (MB): peak = 1517.348 ; gain = 994.199
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:43 ; elapsed = 00:00:46 . Memory (MB): peak = 1517.348 ; gain = 994.199
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:43 ; elapsed = 00:00:46 . Memory (MB): peak = 1517.348 ; gain = 994.199
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     1|
+|2     |CARRY4 |    10|
+|3     |LUT1   |     1|
+|4     |LUT2   |     1|
+|5     |LUT3   |    10|
+|6     |LUT5   |     1|
+|7     |LUT6   |     7|
+|8     |FDRE   |    53|
+|9     |IBUF   |    14|
+|10    |OBUF   |     2|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:43 ; elapsed = 00:00:46 . Memory (MB): peak = 1517.348 ; gain = 994.199
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:33 ; elapsed = 00:00:44 . Memory (MB): peak = 1517.348 ; gain = 909.480
+Synthesis Optimization Complete : Time (s): cpu = 00:00:44 ; elapsed = 00:00:46 . Memory (MB): peak = 1517.348 ; gain = 994.199
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1526.516 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 10 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1530.164 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: a782ca38
+INFO: [Common 17-83] Releasing license: Synthesis
+29 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:50 ; elapsed = 00:00:55 . Memory (MB): peak = 1530.164 ; gain = 1200.625
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1530.164 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/mamad/INFO/hardware_design/tp5_n/tp5_n.runs/synth_1/digi_code.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file digi_code_utilization_synth.rpt -pb digi_code_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Apr 29 11:02:00 2025...

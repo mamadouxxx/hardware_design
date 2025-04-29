@@ -76,7 +76,7 @@ begin
 
     clk_divide : clkdiv port map (
         clk => clk,
-        reset => open,
+        reset => '0',
         clk190 => clk190,
         E190 => E190
     );
@@ -89,30 +89,37 @@ begin
     );
     
     btn1_pulse : anti_rebond port map (
-        inp => btnL,
+        inp => btnD,
         E => E190,
         clk => clk,
         output => btnD_pulse
     );
  
      btn3_pulse : anti_rebond port map (
-        inp => btnL,
+        inp => btnU,
         E => E190,
         clk => clk,
         output => btnU_pulse
     );
 
      btn0_pulse : anti_rebond port map (
-        inp => btnL,
+        inp => btnR,
         E => E190,
         clk => clk,
         output => btnR_pulse
+    );
+    
+    btnReset_pulse : anti_rebond port map (
+        inp => btnC,
+        E => E190,
+        clk => clk,
+        output => btnC_pulse
     );
 
     SYNC_PROC : process(clk)
         begin
             if rising_edge(clk) then
-                if btnC = '1' then
+                if btnC_pulse = '1' then
                     state <= S0;
                 else
                     state <= next_state;
@@ -135,33 +142,25 @@ begin
         end process;
         
     -- Encodage du bouton appuyé
-    process(btnL, btnD, btnR, btnU)
-        variable pressed_count : integer := 0;
-    begin
-        pressed_count := 0;
-        if btnL = '1' then pressed_count := pressed_count + 1; end if;
-        if btnD = '1' then pressed_count := pressed_count + 1; end if;
-        if btnR = '1' then pressed_count := pressed_count + 1; end if;
-        if btnU = '1' then pressed_count := pressed_count + 1; end if;
-    
-        if pressed_count = 1 then
-            if btnL = '1' then
-                btn_value <= "10";
-            elsif btnD = '1' then
-                btn_value <= "01";
-            elsif btnR = '1' then
-                btn_value <= "00";
-            elsif btnU = '1' then
-                btn_value <= "11";
-            end if;
+    process(btnL_pulse, btnD_pulse, btnR_pulse, btnU_pulse)
+    begin    
+        if btnL_pulse = '1' then
+            btn_value <= "10";
+        elsif btnD_pulse = '1' then
+            btn_value <= "01";
+        elsif btnR_pulse = '1' then
+            btn_value <= "00";
+        elsif btnU_pulse = '1' then
+            btn_value <= "11";
         else
-            btn_value <= "ZZ"; -- ou une autre valeur spéciale pour indiquer un cas invalide
+            btn_value <= "--"; -- ou une autre valeur spéciale pour indiquer un cas invalide
         end if;
     end process;
     
     NEXT_STATE_DECODE : process(state, btn_value)
         begin
             next_state <= state; -- par défaut
+            
             case state is
                 when S0 =>
                     if btn_value = sw(1 downto 0) then
@@ -188,7 +187,7 @@ begin
                         next_state <= S0; -- Mauvaise touche : reset de la séquence
                     end if;    
                 when OPEND =>
-                    if btnC = '1' then
+                    if btnC_pulse = '1' then
                         next_state <= S0;
                     end if;
         

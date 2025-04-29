@@ -2,8 +2,7 @@
 vhdl xil_defaultlib  \
 "../../../../tp5_n.srcs/sources_1/new/digi_code.vhd" \
 "../../../../tp5_n.srcs/sources_1/new/anti_rebond.vhd" \
-"../../../../tp5_n.srcs/sources_1/new/fpde.vhd" \
-"../../../../tp5_n.srcs/sources_1/new/fpd.vhd" \
+"../../../../tp5_n.srcs/sources_1/new/Enable190.vhd" \
 
 # Do not sort compile order
 nosort
