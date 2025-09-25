@@ -46,6 +46,7 @@ architecture Behavioral of fsm is
 -- Déclaration des états
 type state_type is (
     LOAD,
+    TRANSFER_LOAD,
     TRANSFER
 );
 signal state, next_state : state_type;
@@ -83,7 +84,7 @@ begin
             when LOAD =>
                 RIload_i <= '1';
                 COinc_i <= '1';
-            when Transfer =>
+            when TRANSFER_LOAD =>
                 -- Transfer
                 B2R7seg_i <= '1';
                 RI2B_i <= '1';
@@ -92,6 +93,11 @@ begin
                 COinc_i <= '1';
                 RIload_i <= '1';
                 
+            when TRANSFER =>
+                B2R7seg_i <= '1';
+                RI2B_i <= '1';
+
+
 --            when LOAD2 =>
 --                RIload_i <= '1';
 ----                COinc_i <= '1';
@@ -107,9 +113,11 @@ begin
         next_state <= state;  
         case state is
             when LOAD =>
+                next_state <= TRANSFER_LOAD;
+            when TRANSFER_LOAD =>
                 next_state <= TRANSFER;
             when TRANSFER =>
-                next_state <= TRANSFER;
+                next_state <= TRANSFER; 
                 
                 
 --            when LOAD2 =>
