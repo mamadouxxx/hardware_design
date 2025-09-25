@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<webTalkData  fileName='usage_statistics_webtalk.xml'  majorVersion='1' minorVersion='0' timeStamp='Thu Sep 18 15:11:15 2025'>
+<webTalkData  fileName='usage_statistics_webtalk.xml'  majorVersion='1' minorVersion='0' timeStamp='Mon Sep 22 09:22:02 2025'>
 <section name="__ROOT__" level="0" order="1" description="">
  <section name="software_version_and_target_device" level="1" order="1" description="">
   <keyValuePair key="beta" value="FALSE" description="" />
   <keyValuePair key="build_version" value="3247384" description="" />
-  <keyValuePair key="date_generated" value="Thu Sep 18 15:11:15 2025" description="" />
+  <keyValuePair key="date_generated" value="Mon Sep 22 09:22:02 2025" description="" />
   <keyValuePair key="os_platform" value="LIN64" description="" />
   <keyValuePair key="product_version" value="Vivado v2021.1 (64-bit)" description="" />
   <keyValuePair key="project_id" value="864942839fdb466c8bb9cf3870a99739" description="" />
-  <keyValuePair key="project_iteration" value="5" description="" />
+  <keyValuePair key="project_iteration" value="6" description="" />
   <keyValuePair key="random_id" value="23ef10bc3993519eb6a9d2de82165474" description="" />
   <keyValuePair key="registration_id" value="23ef10bc3993519eb6a9d2de82165474" description="" />
   <keyValuePair key="route_design" value="TRUE" description="" />
@@ -20,7 +20,7 @@
  </section>
  <section name="user_environment" level="1" order="2" description="">
   <keyValuePair key="cpu_name" value="Intel(R) Core(TM) i5-9500 CPU @ 3.00GHz" description="" />
-  <keyValuePair key="cpu_speed" value="4278.196 MHz" description="" />
+  <keyValuePair key="cpu_speed" value="4291.049 MHz" description="" />
   <keyValuePair key="os_name" value="Ubuntu" description="" />
   <keyValuePair key="os_release" value="Ubuntu 24.04.3 LTS" description="" />
   <keyValuePair key="system_ram" value="16.000 GB" description="" />
@@ -462,23 +462,24 @@
  </section>
  <section name="vivado_usage" level="1" order="9" description="">
   <section name="gui_handlers" level="2" order="1" description="">
-   <keyValuePair key="abstractsearchablepanel_show_search" value="2" description="" />
+   <keyValuePair key="abstractsearchablepanel_show_search" value="4" description="" />
    <keyValuePair key="addsrcwizard_specify_hdl_netlist_block_design" value="1" description="" />
    <keyValuePair key="addsrcwizard_specify_or_create_constraint_files" value="1" description="" />
    <keyValuePair key="addsrcwizard_specify_simulation_specific_hdl_files" value="1" description="" />
    <keyValuePair key="basedialog_cancel" value="6" description="" />
-   <keyValuePair key="basedialog_ok" value="69" description="" />
+   <keyValuePair key="basedialog_ok" value="71" description="" />
    <keyValuePair key="basedialog_yes" value="3" description="" />
-   <keyValuePair key="boardchooser_board_table" value="1" description="" />
+   <keyValuePair key="boardchooser_board_table" value="4" description="" />
    <keyValuePair key="closeplanner_yes" value="1" description="" />
-   <keyValuePair key="cmdmsgdialog_ok" value="10" description="" />
-   <keyValuePair key="constraintschooserpanel_add_files" value="1" description="" />
+   <keyValuePair key="cmdmsgdialog_ok" value="11" description="" />
+   <keyValuePair key="constraintschooserpanel_add_existing_or_create_new_constraints" value="1" description="" />
+   <keyValuePair key="constraintschooserpanel_add_files" value="2" description="" />
    <keyValuePair key="constraintschooserpanel_copy_constraints_files_into_project" value="1" description="" />
    <keyValuePair key="constraintschooserpanel_create_file" value="1" description="" />
    <keyValuePair key="createsrcfiledialog_file_name" value="16" description="" />
-   <keyValuePair key="filesetpanel_file_set_panel_tree" value="325" description="" />
+   <keyValuePair key="filesetpanel_file_set_panel_tree" value="331" description="" />
    <keyValuePair key="floatingtopdialog_ignore_and_continue_with_invalid_top" value="1" description="" />
-   <keyValuePair key="flownavigatortreepanel_flow_navigator_tree" value="34" description="" />
+   <keyValuePair key="flownavigatortreepanel_flow_navigator_tree" value="35" description="" />
    <keyValuePair key="gettingstartedview_create_new_project" value="1" description="" />
    <keyValuePair key="gettingstartedview_open_project" value="1" description="" />
    <keyValuePair key="graphicalview_zoom_in" value="5" description="" />
@@ -486,11 +487,24 @@
    <keyValuePair key="hcodeeditor_blank_operations" value="1" description="" />
    <keyValuePair key="hinputhandler_replace_text" value="11" description="" />
    <keyValuePair key="hinputhandler_select_all" value="1" description="" />
+   <keyValuePair key="hjfilechooserrecentlistpreview_recent_directories" value="1" description="" />
+   <keyValuePair key="mainmenumgr_checkpoint" value="2" description="" />
+   <keyValuePair key="mainmenumgr_edit" value="6" description="" />
+   <keyValuePair key="mainmenumgr_file" value="8" description="" />
+   <keyValuePair key="mainmenumgr_flow" value="2" description="" />
+   <keyValuePair key="mainmenumgr_help" value="2" description="" />
+   <keyValuePair key="mainmenumgr_ip" value="1" description="" />
+   <keyValuePair key="mainmenumgr_open_recent_project" value="2" description="" />
+   <keyValuePair key="mainmenumgr_project" value="6" description="" />
+   <keyValuePair key="mainmenumgr_reports" value="2" description="" />
+   <keyValuePair key="mainmenumgr_view" value="2" description="" />
+   <keyValuePair key="mainwinmenumgr_layout" value="2" description="" />
    <keyValuePair key="pacommandnames_add_sources" value="13" description="" />
-   <keyValuePair key="pacommandnames_auto_connect_target" value="2" description="" />
+   <keyValuePair key="pacommandnames_auto_connect_target" value="3" description="" />
    <keyValuePair key="pacommandnames_auto_update_hier" value="16" description="" />
    <keyValuePair key="pacommandnames_goto_netlist_design" value="1" description="" />
-   <keyValuePair key="pacommandnames_open_hardware_manager" value="2" description="" />
+   <keyValuePair key="pacommandnames_new_project" value="1" description="" />
+   <keyValuePair key="pacommandnames_open_hardware_manager" value="3" description="" />
    <keyValuePair key="pacommandnames_run_bitgen" value="1" description="" />
    <keyValuePair key="pacommandnames_set_as_top" value="7" description="" />
    <keyValuePair key="pacommandnames_simulation_live_break" value="3" description="" />
@@ -500,23 +514,24 @@
    <keyValuePair key="pacommandnames_simulation_run_behavioral" value="19" description="" />
    <keyValuePair key="paviews_code" value="1" description="" />
    <keyValuePair key="paviews_device" value="1" description="" />
-   <keyValuePair key="paviews_project_summary" value="19" description="" />
-   <keyValuePair key="programdebugtab_open_target" value="2" description="" />
-   <keyValuePair key="programdebugtab_program_device" value="4" description="" />
-   <keyValuePair key="programfpgadialog_program" value="4" description="" />
-   <keyValuePair key="projectnamechooser_project_name" value="1" description="" />
+   <keyValuePair key="paviews_project_summary" value="20" description="" />
+   <keyValuePair key="programdebugtab_open_target" value="3" description="" />
+   <keyValuePair key="programdebugtab_program_device" value="5" description="" />
+   <keyValuePair key="programfpgadialog_program" value="5" description="" />
+   <keyValuePair key="projectnamechooser_choose_project_location" value="1" description="" />
+   <keyValuePair key="projectnamechooser_project_name" value="2" description="" />
    <keyValuePair key="rdicommands_delete" value="8" description="" />
    <keyValuePair key="rdicommands_line_comment" value="20" description="" />
    <keyValuePair key="rdiviews_waveform_viewer" value="14" description="" />
    <keyValuePair key="removesourcesdialog_also_delete" value="4" description="" />
    <keyValuePair key="saveprojectutils_save" value="1" description="" />
    <keyValuePair key="simulationforcesettingsdialog_force_value" value="4" description="" />
-   <keyValuePair key="srcchooserpanel_add_hdl_and_netlist_files_to_your_project" value="4" description="" />
+   <keyValuePair key="srcchooserpanel_add_hdl_and_netlist_files_to_your_project" value="6" description="" />
    <keyValuePair key="srcchooserpanel_add_or_create_source_file" value="2" description="" />
    <keyValuePair key="srcchooserpanel_create_file" value="12" description="" />
    <keyValuePair key="srcchooserpanel_target_language" value="1" description="" />
    <keyValuePair key="srcmenu_ip_hierarchy" value="17" description="" />
-   <keyValuePair key="syntheticagettingstartedview_recent_projects" value="6" description="" />
+   <keyValuePair key="syntheticagettingstartedview_recent_projects" value="9" description="" />
    <keyValuePair key="taskbanner_close" value="18" description="" />
    <keyValuePair key="waveformnametree_waveform_name_tree" value="25" description="" />
    <keyValuePair key="waveformview_add_marker" value="3" description="" />
@@ -527,18 +542,18 @@
   </section>
   <section name="java_command_handlers" level="2" order="2" description="">
    <keyValuePair key="addsources" value="13" description="" />
-   <keyValuePair key="autoconnecttarget" value="2" description="" />
+   <keyValuePair key="autoconnecttarget" value="3" description="" />
    <keyValuePair key="closeproject" value="1" description="" />
    <keyValuePair key="editdelete" value="8" description="" />
    <keyValuePair key="editundo" value="2" description="" />
-   <keyValuePair key="exitapp" value="8" description="" />
-   <keyValuePair key="launchprogramfpga" value="4" description="" />
-   <keyValuePair key="newproject" value="1" description="" />
-   <keyValuePair key="openhardwaremanager" value="3" description="" />
+   <keyValuePair key="exitapp" value="10" description="" />
+   <keyValuePair key="launchprogramfpga" value="5" description="" />
+   <keyValuePair key="newproject" value="2" description="" />
+   <keyValuePair key="openhardwaremanager" value="4" description="" />
    <keyValuePair key="openproject" value="1" description="" />
    <keyValuePair key="openrecenttarget" value="1" description="" />
    <keyValuePair key="programdevice" value="2" description="" />
-   <keyValuePair key="runbitgen" value="5" description="" />
+   <keyValuePair key="runbitgen" value="6" description="" />
    <keyValuePair key="runimplementation" value="1" description="" />
    <keyValuePair key="runsynthesis" value="2" description="" />
    <keyValuePair key="savefileproxyhandler" value="1" description="" />
@@ -553,7 +568,7 @@
    <keyValuePair key="viewtasksynthesis" value="1" description="" />
   </section>
   <section name="other_data" level="2" order="3" description="">
-   <keyValuePair key="guimode" value="8" description="" />
+   <keyValuePair key="guimode" value="11" description="" />
   </section>
   <section name="project_data" level="2" order="4" description="">
    <keyValuePair key="constraintsetcount" value="1" description="" />

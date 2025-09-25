@@ -13,17 +13,17 @@
   <File Type="PLACE-DCP" Name="toplevel_placed.dcp"/>
   <File Type="OPT-DCP" Name="toplevel_opt.dcp"/>
   <File Type="ROUTE-BUS-SKEW" Name="toplevel_bus_skew_routed.rpt"/>
-  <File Type="ROUTE-CLK" Name="toplevel_clock_utilization_routed.rpt"/>
-  <File Type="ROUTE-TIMING-RPX" Name="toplevel_timing_summary_routed.rpx"/>
   <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
   <File Type="BITSTR-LTX" Name="toplevel.ltx"/>
   <File Type="BITSTR-SYSDEF" Name="toplevel.sysdef"/>
   <File Type="BITSTR-MMI" Name="toplevel.mmi"/>
   <File Type="BITSTR-BMM" Name="toplevel_bd.bmm"/>
+  <File Type="ROUTE-CLK" Name="toplevel_clock_utilization_routed.rpt"/>
   <File Type="BITSTR-NKY" Name="toplevel.nky"/>
   <File Type="BITSTR-RBT" Name="toplevel.rbt"/>
   <File Type="ROUTE-BUS-SKEW-RPX" Name="toplevel_bus_skew_routed.rpx"/>
   <File Type="REPORTS-TCL" Name="toplevel_reports.tcl"/>
+  <File Type="ROUTE-TIMING-RPX" Name="toplevel_timing_summary_routed.rpx"/>
   <File Type="RBD_FILE" Name="toplevel.rbd"/>
   <File Type="BITSTR-MSK" Name="toplevel.msk"/>
   <File Type="ROUTE-BUS-SKEW-PB" Name="toplevel_bus_skew_routed.pb"/>

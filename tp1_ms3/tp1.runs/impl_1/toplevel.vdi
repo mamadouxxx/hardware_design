@@ -2,8 +2,8 @@
 # Vivado v2021.1 (64-bit)
 # SW Build 3247384 on Thu Jun 10 19:36:07 MDT 2021
 # IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
-# Start of session at: Thu Sep 18 15:10:44 2025
-# Process ID: 786264
+# Start of session at: Mon Sep 22 09:21:31 2025
+# Process ID: 199934
 # Current directory: /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp1_ms3/tp1.runs/impl_1
 # Command line: vivado -log toplevel.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source toplevel.tcl -notrace
 # Log file: /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp1_ms3/tp1.runs/impl_1/toplevel.vdi
@@ -14,9 +14,9 @@ Command: open_checkpoint toplevel_routed.dcp
 
 Starting open_checkpoint Task
 
-Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2451.141 ; gain = 2.969 ; free physical = 6707 ; free virtual = 13989
+Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2451.137 ; gain = 2.969 ; free physical = 2165 ; free virtual = 11617
 INFO: [Device 21-403] Loading part xc7a35tcpg236-1
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2451.332 ; gain = 0.000 ; free physical = 7000 ; free virtual = 14279
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2451.328 ; gain = 0.000 ; free physical = 2457 ; free virtual = 11905
 INFO: [Netlist 29-17] Analyzing 5 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-479] Netlist was created with Vivado 2021.1
@@ -30,15 +30,15 @@ INFO: [Project 1-853] Binary constraint restore complete.
 Reading XDEF placement.
 Reading placer database...
 Reading XDEF routing.
-Read XDEF File: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2588.902 ; gain = 6.938 ; free physical = 6517 ; free virtual = 13798
-Restored from archive | CPU: 0.060000 secs | Memory: 1.319496 MB |
-Finished XDEF File Restore: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2588.902 ; gain = 6.938 ; free physical = 6517 ; free virtual = 13798
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2588.902 ; gain = 0.000 ; free physical = 6517 ; free virtual = 13798
+Read XDEF File: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2588.898 ; gain = 6.938 ; free physical = 1975 ; free virtual = 11407
+Restored from archive | CPU: 0.050000 secs | Memory: 1.319496 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2588.898 ; gain = 6.938 ; free physical = 1975 ; free virtual = 11407
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2588.898 ; gain = 0.000 ; free physical = 1974 ; free virtual = 11406
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
 INFO: [Project 1-604] Checkpoint was created with Vivado v2021.1 (64-bit) build 3247384
-open_checkpoint: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2588.902 ; gain = 145.668 ; free physical = 6517 ; free virtual = 13798
+open_checkpoint: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2588.898 ; gain = 145.668 ; free physical = 1974 ; free virtual = 11406
 Command: write_bitstream -force toplevel.bit
 Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
 INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
@@ -68,3 +68,8 @@ Creating bitstream...
 Writing bitstream ./toplevel.bit...
 INFO: [Vivado 12-1842] Bitgen Completed Successfully.
 INFO: [#UNDEF] WebTalk data collection is mandatory when using a WebPACK part without a full Vivado license. To see the specific WebTalk data collected for your design, open the usage_statistics_webtalk.html or usage_statistics_webtalk.xml file in the implementation directory.
+INFO: [Common 17-83] Releasing license: Implementation
+23 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:07 ; elapsed = 00:00:16 . Memory (MB): peak = 3020.812 ; gain = 431.914 ; free physical = 1995 ; free virtual = 11437
+INFO: [Common 17-206] Exiting Vivado at Mon Sep 22 09:22:03 2025...
