@@ -45,37 +45,25 @@ architecture Behavioral of procS3 is
             clk     : in  STD_LOGIC
         );
     end component;
-
+ 
     component fsm is
         Port (
-            clk : in std_logic;
-            COinc : out  STD_LOGIC;
-            RIload : out STD_LOGIC;
+            clk     : in  STD_LOGIC;
+            instr   : in std_logic_vector(15 downto 0);
+            COinc   : out  STD_LOGIC;
+            RIload  : out std_logic;
             RI2B : out std_logic;
-            B2R7seg : out STD_LOGIC
-        );
-     end component;
- 
-     component fsm_src_dest is
-        Port (
-            clk    : in std_logic;
-            instr  : in std_logic_vector(15 downto 0);
-            COinc  : out  STD_LOGIC;
-            RIload : out STD_LOGIC
+            B2R7seg    : out STD_LOGIC;
+            source  : out std_logic_vector(3 downto 0);
+            dest    : out std_logic_vector(3 downto 0)
         );
      end component;
      
-     component D4_16E_src is
+     component D4_16E is
         Port (
-            src   : in  std_logic_vector(3 downto 0);  -- numéro du registre source
-            out16 : out std_logic_vector(15 downto 0)  -- fils R2B
-        );
-     end component;
-
-     component D4_16E_dest is
-        Port (
-            dest   : in  std_logic_vector(3 downto 0);  -- numéro du registre source
-            out16 : out std_logic_vector(15 downto 0)  -- fils R2B
+            A   : in  std_logic_vector(3 downto 0);  -- numéro du registre source
+            E : in  STD_LOGIC;
+            D : out std_logic_vector(15 downto 0)  -- fils R2B
         );
      end component;
 
@@ -90,44 +78,21 @@ architecture Behavioral of procS3 is
     signal bu : std_logic_vector(15 downto 0);
     signal alu : std_logic_vector(15 downto 0);
 
+    signal B2R  : std_logic_vector(15 downto 0) := (others => '0');    -- sortie du décodeur dest
+    signal R2B  : std_logic_vector(15 downto 0) := (others => '0');    -- sortie du décodeur source
+
     -- Signaux de contrôle
-    signal B2R1,    R1_2B     : std_logic;
-    signal B2R2,    R2_2B     : std_logic;
-    signal B2R3,    R3_2B     : std_logic;
-    signal B2R4,    R4_2B     : std_logic;
-    signal B2R5,    R5_2B     : std_logic;
-    signal B2Rin,   Rin2B     : std_logic;
-    signal B2Rout1, Rout12B   : std_logic;
-    signal B2Rout2, Rout2_2B  : std_logic;
-    signal B2Rsrc1, Rsrc1_2B  : std_logic;
-    signal B2Ram,   Ram2B     : std_logic;
-    signal B2Rsrc2, Rsrc2_2B  : std_logic;
-    signal B2Rdest, Rdest2B   : std_logic;
-    signal B2Rdm,   Rdm2B     : std_logic;
-    signal B2Rco,   Rco2B     : std_logic;
-    signal B2Ri,    Ri2B      : std_logic;
     signal COinc              : std_logic;
-    signal RIload             : std_logic;
     signal COnext             : std_logic_vector(15 downto 0);
     signal COvalue            : std_logic_vector(15 downto 0);
     signal Rom_bus            : std_logic_vector(15 downto 0);
-    signal src_decode         : std_logic_vector(3 downto 0);
-    signal dest_decode         : std_logic_vector(3 downto 0);
-    
-    signal B2R  : std_logic_vector(15 downto 0);    -- sortie du décodeur dest
-    signal R2B  : std_logic_vector(15 downto 0);    -- sortie du décodeur source
-        
+    signal src_decode         : std_logic_vector(3 downto 0) := (others => '0');
+    signal dest_decode        : std_logic_vector(3 downto 0) := (others => '0');
+    signal RIload             : std_logic;
+    signal Ri2B               : std_logic;
+
     begin
-    
-    fsm_load: entity work.fsm
-        port map (
-            clk => clk,
-            COinc => COinc,
-            RIload => RIload,
-            RI2B => Ri2B,
-            B2R7seg => B2Rout2
-        );
-        
+            
     fsm_decode: entity work.fsm_decode
         port map (
             clk => clk,
@@ -135,19 +100,23 @@ architecture Behavioral of procS3 is
             COinc => COinc,
             RIload => RIload,
             source  => src_decode,      -- signal interne vers décodeur source
-            dest    => dest_decode      -- signal interne vers décodeur destination
+            dest    => dest_decode,      -- signal interne vers décodeur destination
+            RI2B => Ri2B,
+            B2R7seg => open
         );
     
-    decode_src: entity work.D4_16E_src
+    decode_src: entity work.D4_16E
         port map (
-            src => src_decode,
-            out16 => R2B
+            A => src_decode,
+            E => '1',
+            D => R2B
         );
  
-     decode_dest: entity work.D4_16E_src
+     decode_dest: entity work.D4_16E
         port map (
-            src => src_decode,
-            out16 => B2R
+            A => dest_decode,
+            E => '1',
+            D => B2R
         );
 
     -- Instance registre R1
@@ -156,8 +125,8 @@ architecture Behavioral of procS3 is
             d       => bu,
             q       => bu,
             qinside => open,
-            B2R     => B2R1,
-            R2B     => R1_2B,
+            B2R     => B2R(0),
+            R2B     => R2B(0),
             clk     => clk
         );
 
@@ -167,8 +136,8 @@ architecture Behavioral of procS3 is
             d       => bu,
             q       => bu,
             qinside => open,
-            B2R     => B2R2,
-            R2B     => R2_2B,
+            B2R     => B2R(1),
+            R2B     => R2B(1),
             clk     => clk
         );
 
@@ -178,8 +147,8 @@ architecture Behavioral of procS3 is
             d       => bu,
             q       => bu,
             qinside => open,
-            B2R     => B2R3,
-            R2B     => R3_2B,
+            B2R     => B2R(2),
+            R2B     => R2B(2),
             clk     => clk
         );
 
@@ -189,8 +158,8 @@ architecture Behavioral of procS3 is
             d       => bu,
             q       => bu,
             qinside => open,
-            B2R     => B2R4,
-            R2B     => R4_2B,
+            B2R     => B2R(3),
+            R2B     => R2B(3),
             clk     => clk
         );
 
@@ -200,101 +169,101 @@ architecture Behavioral of procS3 is
             d       => bu,
             q       => bu,
             qinside => open,
-            B2R     => B2R5,
-            R2B     => R5_2B,
+            B2R     => B2R(4),
+            R2B     => R2B(4),
             clk     => clk
         );
 
-    -- Registre Rin (entrée)
+    -- Registre Rin (entrée) R7    
     Rin: entity work.registre
         port map (
             d       => Din,
             q       => bu,
             qinside => open,
-            B2R     => '1',
-            R2B     => '1',
+            B2R     => B2R(6),
+            R2B     => R2B(6),
             clk     => clk
         );
 
-    -- Registre Rout1
+    -- Registre Rout1 (Rled) R6
     Rout1: entity work.registre
         port map (
             d       => bu,
             q       => Dout1,
             qinside => open,
-            B2R     => '1', -- '1'
-            R2B     => '1', -- '1'
+            B2R     => B2R(5),
+            R2B     => R2B(5),
             clk     => clk
         );
 
-    -- Registre Rout2
+    -- Registre Rout2 (Rseg) R8
     Rout2: entity work.registre
         port map (
             d       => bu,
             q       => Dout2,
             qinside => open,
-            B2R     => B2Rout2,
-            R2B     => Rout2_2B,
+            B2R     => B2R(7),
+            R2B     => R2B(7),
             clk     => clk
         );
 
-    -- Registre Rsrc1
+    -- Registre Rsrc1 R9
     Rsrc1: entity work.registre
         port map (
             d       => bu,
             q       => bu,
             qinside => open,
-            B2R     => B2Rsrc1,
-            R2B     => Rsrc1_2B,
+            B2R     => B2R(8),
+            R2B     => R2B(8),
             clk     => clk
         );
 
-    -- Registre RAM (mémoire)
+    -- Registre RAM (mémoire) R12
     RAM: entity work.registre
         port map (
             d       => bu,
             q       => bu,
             qinside => open,
-            B2R     => B2Ram,
-            R2B     => Ram2B,
+            B2R     => B2R(11),
+            R2B     => R2B(11),
             clk     => clk
         );
 
-    -- Registre Rsrc2 (ALU)
+    -- Registre Rsrc2 (ALU) R10
     Rsrc2: entity work.registre
         port map (
             d       => bu,
             q       => bu,
             qinside => open,
-            B2R     => B2Rsrc2,
-            R2B     => Rsrc2_2B,
+            B2R     => B2R(9),
+            R2B     => R2B(9),
             clk     => clk
         );
 
-    -- Registre Rdest (ALU)
+    -- Registre Rdest (ALU) R11
     Rdest: entity work.registre
         port map (
             d       => alu,
             q       => bu,
             qinside => open,
-            B2R     => B2Rdest,
-            R2B     => Rdest2B,
+            B2R     => B2R(10),
+            R2B     => R2B(10),
             clk     => clk
         );
 
-    -- Registre RDM (data memory register)
+    -- Registre RDM (data memory register) R13
     RDM: entity work.registre
         port map (
             d       => bu,
             q       => bu,
             qinside => open,
-            B2R     => B2Rdm,
-            R2B     => Rdm2B,
+            B2R     => B2R(12),
+            R2B     => R2B(12),
             clk     => clk
         );
 
-    -- Registre CO (compteur ordinal / program counter)
-   Conext <= bu  when B2Rco ='1' else
+    -- Registre CO (compteur ordinal / program counter) R14
+   Conext <= bu  when B2R(14) ='1' else
           COvalue + 1  when COinc ='1'else
           COvalue;
           
@@ -304,7 +273,7 @@ architecture Behavioral of procS3 is
             q       => bu,
             qinside => COvalue,
             B2R     => '1',
-            R2B     => Rco2B,
+            R2B     => R2B(13),
             clk     => clk
         );
 
@@ -315,7 +284,7 @@ architecture Behavioral of procS3 is
             spo => Rom_bus
         );
         
-    -- Registre RI (instruction register)
+    -- Registre RI (instruction register) R15
     RI: entity work.registre
         port map (
             d       => Rom_bus,

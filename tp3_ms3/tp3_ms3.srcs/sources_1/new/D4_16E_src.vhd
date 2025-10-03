@@ -2,13 +2,13 @@
 -- Company: 
 -- Engineer: 
 -- 
--- Create Date: 09/25/2025 04:12:23 PM
+-- Create Date: 07.09.2021 08:05:26
 -- Design Name: 
--- Module Name: D4_16E_src - Behavioral
+-- Module Name: D4_16E - Behavioral
 -- Project Name: 
 -- Target Devices: 
 -- Tool Versions: 
--- Description: 
+-- Description: Décodeur 4→16 avec enable
 -- 
 -- Dependencies: 
 -- 
@@ -18,48 +18,45 @@
 -- 
 ----------------------------------------------------------------------------------
 
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
--- Uncomment the following library declaration if using
--- arithmetic functions with Signed or Unsigned values
---use IEEE.NUMERIC_STD.ALL;
-
--- Uncomment the following library declaration if instantiating
--- any Xilinx leaf cells in this code.
---library UNISIM;
---use UNISIM.VComponents.all;
-
-entity D4_16E_src is
+entity D4_16E is
     Port (
-        src   : in  std_logic_vector(3 downto 0);  -- numéro du registre source
-        out16 : out std_logic_vector(15 downto 0)  -- fils R2B
+        A : in  STD_LOGIC_VECTOR(3 downto 0);
+        E : in  STD_LOGIC;
+        D : out STD_LOGIC_VECTOR(15 downto 0) := x"0000"
     );
-end D4_16E_src;
+end D4_16E;
 
-architecture Behavioral of D4_16E_src is
+architecture Behavioral of D4_16E is
+begin
+
+    process (A, E)
     begin
-    process(src)
-        begin
-            out16 <= (others => '0');  -- valeur par défaut
-            case src is
-                when "0001" => out16(1)  <= '1';
-                when "0010" => out16(2)  <= '1';
-                when "0011" => out16(3)  <= '1';
-                when "0100" => out16(4)  <= '1';
-                when "0101" => out16(5)  <= '1';
-                when "0110" => out16(6)  <= '1';
-                when "0111" => out16(7)  <= '1';
-                when "1000" => out16(8)  <= '1';
-                when "1010" => out16(10) <= '1';
-                when "1011" => out16(11) <= '1';
-                when "1100" => out16(12) <= '1';
-                when "1101" => out16(13) <= '1';
-                when "1110" => out16(14) <= '1';
-                when "1111" => out16(15) <= '1';
-                when others => null;
+        if (E = '0') then
+            D <= (others => '0');
+        else
+            case A is
+                when "0000" => D <= "0000000000000001";
+                when "0001" => D <= "0000000000000010";
+                when "0010" => D <= "0000000000000100";
+                when "0011" => D <= "0000000000001000";
+                when "0100" => D <= "0000000000010000";
+                when "0101" => D <= "0000000000100000";
+                when "0110" => D <= "0000000001000000";
+                when "0111" => D <= "0000000010000000";
+                when "1000" => D <= "0000000100000000";
+                when "1001" => D <= "0000001000000000";
+                when "1010" => D <= "0000010000000000";
+                when "1011" => D <= "0000100000000000";
+                when "1100" => D <= "0001000000000000";
+                when "1101" => D <= "0010000000000000";
+                when "1110" => D <= "0100000000000000";
+                when "1111" => D <= "1000000000000000";
+                when others => D <= (others => '0');
             end case;
-        end process;
+        end if;
+    end process;
 
 end Behavioral;

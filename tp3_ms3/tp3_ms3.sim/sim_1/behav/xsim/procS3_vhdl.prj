@@ -1,8 +1,9 @@
 # compile vhdl design source files
 vhdl xil_defaultlib  \
-"../../../../tp2_ms3.srcs/sources_1/new/fsm.vhd" \
-"../../../../tp2_ms3.srcs/sources_1/imports/new/register.vhd" \
-"../../../../tp2_ms3.srcs/sources_1/imports/new/procS3.vhd" \
+"../../../../tp3_ms3.srcs/sources_1/new/D4_16E_src.vhd" \
+"../../../../tp3_ms3.srcs/sources_1/new/fsm_decode.vhd" \
+"../../../../tp3_ms3.srcs/sources_1/imports/new/register.vhd" \
+"../../../../tp3_ms3.srcs/sources_1/imports/new/procS3.vhd" \
 
 # Do not sort compile order
 nosort
