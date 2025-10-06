@@ -1,6 +1,7 @@
 -- premier programme
 begin
-MOV Rsw R3
-MOV R3 R4
-MOV R4 R7seg
+MOV Rsw Rsrc1
+MOV Rsw Rsrc2
+ADD
+MOV Rdest R7seg
 end

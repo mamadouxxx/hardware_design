@@ -1,7 +1,0 @@
-; Sample Initialization file insmem
-memory_initialization_radix=16;
-memory_initialization_vector=
-0000
-0073
-0035
-0056 ;
