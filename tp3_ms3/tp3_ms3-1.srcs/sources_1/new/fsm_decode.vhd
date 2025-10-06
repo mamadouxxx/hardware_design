@@ -67,6 +67,8 @@ signal instr_reg : std_logic_vector(15 downto 0);
 
 begin
 
+    instr_reg <= instr;
+
     -- Synchronous process: updates state and outputs
     SYNC_PROC: process(clk)
     begin
@@ -81,16 +83,12 @@ begin
             source <= source_i;
             dest <= dest_i;
             
-            if RIload_i = '1' then
-                instr_reg <= instr;
-            end if;
-
         end if;
         
     end process;
      
      -- Moore State-Machine: outputs depend on state only
-    OUTPUT_DECODE: process(state, instr)
+    OUTPUT_DECODE: process(state, instr, clk)
     begin
         -- valeurs par défaut
         COinc_i <= '0';
@@ -100,14 +98,14 @@ begin
         op_i <= (others => '0');
         source_i  <= (others => '0');
         dest_i    <= (others => '0');
-        opcode <= instr(15 downto 12);    -- extraction du code opération
+        opcode <= instr_reg(15 downto 12);    -- extraction du code opération
         
         case state is
             when LOAD =>
                 RIload_i <= '1';  -- on charge l'instruction depuis la mémoire dans RI
                 B2CO_i    <= '0';
                 COinc_i  <= '0';  -- pas d'incrément du PC ici
-                RI2B_i    <= '0';
+                RI2B_i    <= '1';
             when DECODE =>
                 if opcode = "0000" then
                     -- instruction MOV
@@ -120,14 +118,14 @@ begin
                     RI2B_i   <= '1';
                     op_i     <= instr_reg(11 downto 8); -- code ALU
                 end if;
-                RIload_i  <= '0';
-                B2CO_i    <= '1';
-                COinc_i   <= '1';   -- incrément du PC                   
+                RIload_i  <= '1';
+                B2CO_i    <= '0';
+                COinc_i   <= '0';   -- incrément du PC                   
             when EXECUTE =>
                 RI2B_i    <= '1';
                 RIload_i  <= '0';
-                COinc_i   <= '0';
-                B2CO_i    <= '0';
+                COinc_i   <= '1';
+                B2CO_i    <= '1';
         end case;
     end process;
 
