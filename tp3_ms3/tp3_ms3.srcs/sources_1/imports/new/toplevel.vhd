@@ -37,7 +37,8 @@ architecture Behavioral of toplevel is
            sevenseg : out  STD_LOGIC_VECTOR (6 downto 0));
   end component;
    
-  signal output   : std_logic_vector(15 downto 0);
+  signal output1   : std_logic_vector(15 downto 0);
+  signal output2   : std_logic_vector(15 downto 0);
   signal clkdiv190: std_logic;
   signal byte     : std_logic_vector(3 downto 0);
 begin
@@ -47,10 +48,11 @@ begin
         clk => clk,
         clr => '0',
         continue => '0',
-        Dout1 => output
+        Dout1 => output1,
+        Dout2 => output2
     );
         
-    led <= output;
+    led <= output1;
     
     Inst_E190: E190 port map (
         clk => clk,
@@ -59,7 +61,7 @@ begin
     );
     
     Inst_afficheur : afficheur port map (
-        data => output,
+        data => output2,
         anodes => an,
         byte => byte,
         clk => clkdiv190);

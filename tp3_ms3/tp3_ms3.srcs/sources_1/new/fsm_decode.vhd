@@ -38,7 +38,8 @@ entity fsm_decode is
     COinc   : out  STD_LOGIC;
     RIload  : out std_logic;
     RI2B    : out std_logic;
-    B2R7seg : out STD_LOGIC;
+    B2CO    : out std_logic;
+    op      : out std_logic_vector(3 downto 0);  -- numéro de fonction ALU
     source  : out std_logic_vector(3 downto 0);
     dest    : out std_logic_vector(3 downto 0)
 );
@@ -56,10 +57,13 @@ type state_type is (
 signal state, next_state : state_type;
 signal COinc_i   : std_logic;
 signal RIload_i  : std_logic;
+signal B2CO_i    : std_logic;
 signal source_i  : std_logic_vector(3 downto 0);
 signal dest_i    : std_logic_vector(3 downto 0);
-signal B2R7seg_i : std_logic;
+signal op_i : std_logic_vector(3 downto 0);
 signal RI2B_i : std_logic;
+signal opcode : std_logic_vector(3 downto 0);
+signal instr_reg : std_logic_vector(15 downto 0);
 
 begin
 
@@ -71,43 +75,57 @@ begin
             state   <= next_state;
             RIload  <= RIload_i;
             COinc <= COinc_i;
-            B2R7seg <= B2R7seg_i;
+            B2CO <= B2CO_i;
             RI2B <= RI2B_i;
+            op <= op_i;
             source <= source_i;
             dest <= dest_i;
+            if RIload_i = '1' then
+                instr_reg <= instr;
+            end if;
+
         end if;
         
     end process;
  
+--    opcode <= instr_reg(15 downto 12);
      -- Moore State-Machine: outputs depend on state only
-    OUTPUT_DECODE: process(state)
+    OUTPUT_DECODE: process(state, opcode)
     begin
         -- valeurs par défaut
         COinc_i <= '0';
         RIload_i <= '0';
-        source_i <= (others => '0');
-        dest_i   <= (others => '0');
-        B2R7seg_i  <= '0';
+        B2CO_i <= '0';
         RI2B_i     <= '0';
+        opcode <= instr_reg(15 downto 12); -- extraction du code opération
         
         case state is
             when LOAD =>
                 RIload_i <= '1';  -- on charge l'instruction depuis la mémoire dans RI
+                B2CO_i    <= '0';
                 COinc_i  <= '0';  -- pas d'incrément du PC ici
-                B2R7seg_i <= '0';
                 RI2B_i    <= '0';
             when DECODE =>
-                source_i <= instr(7 downto 4);
-                dest_i   <= instr(3 downto 0);
-                B2R7seg_i <= '1';
-                RI2B_i    <= '1';
+                if opcode = "0000" then
+                    -- instruction MOV
+                    source_i <= instr_reg(7 downto 4);
+                    dest_i   <= instr_reg(3 downto 0);
+                    RI2B_i    <= '1';
+                elsif opcode = "0001" then
+                    -- instruction ALU
+                    source_i <= instr_reg(7 downto 4);  -- registre source 1
+                    dest_i   <= instr_reg(3 downto 0);  -- registre destination
+--                    RI2B_i   <= '1';
+                    op_i     <= instr_reg(11 downto 8); -- code ALU
+                end if;
                 RIload_i  <= '0';
+                B2CO_i    <= '1';
                 COinc_i   <= '1';   -- incrément du PC                   
             when EXECUTE =>
-                B2R7seg_i <= '1';
                 RI2B_i    <= '1';
                 RIload_i  <= '0';
---                COinc_i   <= '0';                           
+                COinc_i   <= '0';
+                B2CO_i    <= '0';
         end case;
     end process;
 

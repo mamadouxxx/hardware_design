@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "/home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.runs/synth_1/toplevel.tcl"
+  variable script "C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.runs/synth_1/toplevel.tcl"
   variable category "vivado_synth"
 }
 
@@ -55,21 +55,9 @@ if {$::dispatch::connected} {
   }
 }
 
-proc create_report { reportName command } {
-  set status "."
-  append status $reportName ".fail"
-  if { [file exists $status] } {
-    eval file delete [glob $status]
-  }
-  send_msg_id runtcl-4 info "Executing : $command"
-  set retval [eval catch { $command } msg]
-  if { $retval != 0 } {
-    set fp [open $status w]
-    close $fp
-    send_msg_id runtcl-5 warning "$msg"
-  }
-}
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param chipscope.maxJobs 3
+set_param xicom.use_bs_reader 1
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a35tcpg236-1
 
@@ -77,29 +65,29 @@ set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
 set_msg_config -source 4 -id {IP_Flow 19-2162} -severity warning -new_severity info
-set_property webtalk.parent_dir /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.cache/wt [current_project]
-set_property parent.project_path /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.xpr [current_project]
+set_property webtalk.parent_dir C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.cache/wt [current_project]
+set_property parent.project_path C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.xpr [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language VHDL [current_project]
+set_property board_part_repo_paths {C:/Users/mamad/AppData/Roaming/Xilinx/Vivado/2024.2/xhub/board_store/xilinx_board_store} [current_project]
 set_property board_part digilentinc.com:basys3:part0:1.1 [current_project]
-set_property ip_output_repo /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.cache/ip [current_project]
+set_property ip_output_repo c:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-add_files /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/tp2_ms3/proc.coe
-add_files /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/tp2_ms3/proc1.coe
+add_files C:/Users/mamad/INFO/hardware_design/tp3_ms3/proc.coe
 read_vhdl -library xil_defaultlib {
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/new/D4_16E_src.vhd
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/E190.vhd
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/afficheur.vhd
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/new/fsm_decode.vhd
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/register.vhd
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/procS3.vhd
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/x7seg.vhd
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/toplevel.vhd
+  C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/new/D4_16E_src.vhd
+  C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/E190.vhd
+  C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/afficheur.vhd
+  C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/new/fsm_decode.vhd
+  C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/register.vhd
+  C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/procS3.vhd
+  C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/x7seg.vhd
+  C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/toplevel.vhd
 }
-read_ip -quiet /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/ip/dist_mem_gen_0/dist_mem_gen_0.xci
-set_property used_in_implementation false [get_files -all /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.gen/sources_1/ip/dist_mem_gen_0/dist_mem_gen_0_ooc.xdc]
+read_ip -quiet C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/ip/dist_mem_gen_0/dist_mem_gen_0.xci
+set_property used_in_implementation false [get_files -all c:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.gen/sources_1/ip/dist_mem_gen_0/dist_mem_gen_0_ooc.xdc]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -110,8 +98,8 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc
-set_property used_in_implementation false [get_files /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]
+read_xdc C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc
+set_property used_in_implementation false [get_files C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
 close [open __synthesis_is_running__ w]
@@ -130,7 +118,7 @@ set_param constraints.enableBinaryConstraints false
 write_checkpoint -force -noxdef toplevel.dcp
 OPTRACE "write_checkpoint" END { }
 OPTRACE "synth reports" START { REPORT }
-create_report "synth_1_synth_report_utilization_0" "report_utilization -file toplevel_utilization_synth.rpt -pb toplevel_utilization_synth.pb"
+generate_parallel_reports -reports { "report_utilization -file toplevel_utilization_synth.rpt -pb toplevel_utilization_synth.pb"  } 
 OPTRACE "synth reports" END { }
 file delete __synthesis_is_running__
 close [open __synthesis_is_complete__ w]
