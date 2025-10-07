@@ -64,19 +64,19 @@ IKI_DLLESPEC extern void execute_8(char*, char *);
 IKI_DLLESPEC extern void execute_9(char*, char *);
 IKI_DLLESPEC extern void execute_10(char*, char *);
 IKI_DLLESPEC extern void execute_11(char*, char *);
-IKI_DLLESPEC extern void execute_112(char*, char *);
+IKI_DLLESPEC extern void execute_111(char*, char *);
 IKI_DLLESPEC extern void execute_50(char*, char *);
 IKI_DLLESPEC extern void execute_51(char*, char *);
 IKI_DLLESPEC extern void execute_52(char*, char *);
-IKI_DLLESPEC extern void execute_53(char*, char *);
-IKI_DLLESPEC extern void execute_55(char*, char *);
-IKI_DLLESPEC extern void execute_59(char*, char *);
+IKI_DLLESPEC extern void execute_54(char*, char *);
+IKI_DLLESPEC extern void execute_58(char*, char *);
+IKI_DLLESPEC extern void execute_60(char*, char *);
 IKI_DLLESPEC extern void execute_61(char*, char *);
 IKI_DLLESPEC extern void execute_62(char*, char *);
-IKI_DLLESPEC extern void execute_63(char*, char *);
+IKI_DLLESPEC extern void execute_154(char*, char *);
 IKI_DLLESPEC extern void execute_155(char*, char *);
-IKI_DLLESPEC extern void execute_156(char*, char *);
 IKI_DLLESPEC extern void vlog_const_rhs_process_execute_0_fast_no_reg_no_agg(char*, char*, char*);
+IKI_DLLESPEC extern void execute_118(char*, char *);
 IKI_DLLESPEC extern void execute_119(char*, char *);
 IKI_DLLESPEC extern void execute_120(char*, char *);
 IKI_DLLESPEC extern void execute_121(char*, char *);
@@ -84,10 +84,10 @@ IKI_DLLESPEC extern void execute_122(char*, char *);
 IKI_DLLESPEC extern void execute_123(char*, char *);
 IKI_DLLESPEC extern void execute_124(char*, char *);
 IKI_DLLESPEC extern void execute_125(char*, char *);
-IKI_DLLESPEC extern void execute_126(char*, char *);
-IKI_DLLESPEC extern void execute_135(char*, char *);
+IKI_DLLESPEC extern void execute_134(char*, char *);
 IKI_DLLESPEC extern void vlog_simple_process_execute_0_fast_no_reg_no_agg(char*, char*, char*);
-IKI_DLLESPEC extern void execute_139(char*, char *);
+IKI_DLLESPEC extern void execute_138(char*, char *);
+IKI_DLLESPEC extern void execute_140(char*, char *);
 IKI_DLLESPEC extern void execute_141(char*, char *);
 IKI_DLLESPEC extern void execute_142(char*, char *);
 IKI_DLLESPEC extern void execute_143(char*, char *);
@@ -101,22 +101,21 @@ IKI_DLLESPEC extern void execute_150(char*, char *);
 IKI_DLLESPEC extern void execute_151(char*, char *);
 IKI_DLLESPEC extern void execute_152(char*, char *);
 IKI_DLLESPEC extern void execute_153(char*, char *);
-IKI_DLLESPEC extern void execute_154(char*, char *);
 IKI_DLLESPEC extern void vlog_transfunc_eventcallback(char*, char*, unsigned, unsigned, unsigned, char *);
 IKI_DLLESPEC extern void transaction_34(char*, char*, unsigned, unsigned, unsigned);
 IKI_DLLESPEC extern void vhdl_transfunc_eventcallback(char*, char*, unsigned, unsigned, unsigned, char *);
 IKI_DLLESPEC extern void transaction_45(char*, char*, unsigned, unsigned, unsigned);
 IKI_DLLESPEC extern void transaction_46(char*, char*, unsigned, unsigned, unsigned);
+IKI_DLLESPEC extern void transaction_99(char*, char*, unsigned, unsigned, unsigned);
 IKI_DLLESPEC extern void transaction_100(char*, char*, unsigned, unsigned, unsigned);
-IKI_DLLESPEC extern void transaction_101(char*, char*, unsigned, unsigned, unsigned);
-funcp funcTab[55] = {(funcp)execute_2, (funcp)execute_3, (funcp)execute_4, (funcp)execute_5, (funcp)execute_6, (funcp)execute_7, (funcp)execute_8, (funcp)execute_9, (funcp)execute_10, (funcp)execute_11, (funcp)execute_112, (funcp)execute_50, (funcp)execute_51, (funcp)execute_52, (funcp)execute_53, (funcp)execute_55, (funcp)execute_59, (funcp)execute_61, (funcp)execute_62, (funcp)execute_63, (funcp)execute_155, (funcp)execute_156, (funcp)vlog_const_rhs_process_execute_0_fast_no_reg_no_agg, (funcp)execute_119, (funcp)execute_120, (funcp)execute_121, (funcp)execute_122, (funcp)execute_123, (funcp)execute_124, (funcp)execute_125, (funcp)execute_126, (funcp)execute_135, (funcp)vlog_simple_process_execute_0_fast_no_reg_no_agg, (funcp)execute_139, (funcp)execute_141, (funcp)execute_142, (funcp)execute_143, (funcp)execute_144, (funcp)execute_145, (funcp)execute_146, (funcp)execute_147, (funcp)execute_148, (funcp)execute_149, (funcp)execute_150, (funcp)execute_151, (funcp)execute_152, (funcp)execute_153, (funcp)execute_154, (funcp)vlog_transfunc_eventcallback, (funcp)transaction_34, (funcp)vhdl_transfunc_eventcallback, (funcp)transaction_45, (funcp)transaction_46, (funcp)transaction_100, (funcp)transaction_101};
-const int NumRelocateId= 55;
+funcp funcTab[54] = {(funcp)execute_2, (funcp)execute_3, (funcp)execute_4, (funcp)execute_5, (funcp)execute_6, (funcp)execute_7, (funcp)execute_8, (funcp)execute_9, (funcp)execute_10, (funcp)execute_11, (funcp)execute_111, (funcp)execute_50, (funcp)execute_51, (funcp)execute_52, (funcp)execute_54, (funcp)execute_58, (funcp)execute_60, (funcp)execute_61, (funcp)execute_62, (funcp)execute_154, (funcp)execute_155, (funcp)vlog_const_rhs_process_execute_0_fast_no_reg_no_agg, (funcp)execute_118, (funcp)execute_119, (funcp)execute_120, (funcp)execute_121, (funcp)execute_122, (funcp)execute_123, (funcp)execute_124, (funcp)execute_125, (funcp)execute_134, (funcp)vlog_simple_process_execute_0_fast_no_reg_no_agg, (funcp)execute_138, (funcp)execute_140, (funcp)execute_141, (funcp)execute_142, (funcp)execute_143, (funcp)execute_144, (funcp)execute_145, (funcp)execute_146, (funcp)execute_147, (funcp)execute_148, (funcp)execute_149, (funcp)execute_150, (funcp)execute_151, (funcp)execute_152, (funcp)execute_153, (funcp)vlog_transfunc_eventcallback, (funcp)transaction_34, (funcp)vhdl_transfunc_eventcallback, (funcp)transaction_45, (funcp)transaction_46, (funcp)transaction_99, (funcp)transaction_100};
+const int NumRelocateId= 54;
 
 void relocate(char *dp)
 {
-	iki_relocate(dp, "xsim.dir/procS3_behav/xsim.reloc",  (void **)funcTab, 55);
-	iki_vhdl_file_variable_register(dp + 37720);
-	iki_vhdl_file_variable_register(dp + 37776);
+	iki_relocate(dp, "xsim.dir/procS3_behav/xsim.reloc",  (void **)funcTab, 54);
+	iki_vhdl_file_variable_register(dp + 37480);
+	iki_vhdl_file_variable_register(dp + 37536);
 
 
 	/*Populate the transaction function pointer field in the whole net structure */
@@ -132,7 +131,7 @@ void simulate(char *dp)
 		iki_schedule_processes_at_time_zero(dp, "xsim.dir/procS3_behav/xsim.reloc");
 	// Initialize Verilog nets in mixed simulation, for the cases when the value at time 0 should be propagated from the mixed language Vhdl net
 
-	iki_vlog_schedule_transaction_signal_fast_vhdl_value_time_0(dp + 43440, dp + 60352, 0, 7, 8, 15, 8, 1);
+	iki_vlog_schedule_transaction_signal_fast_vhdl_value_time_0(dp + 43200, dp + 59896, 0, 7, 8, 15, 8, 1);
 	iki_execute_processes();
 
 	// Schedule resolution functions for the multiply driven Verilog nets that have strength

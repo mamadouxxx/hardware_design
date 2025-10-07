@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------
 | Tool Version              : Vivado v.2021.1 (lin64) Build 3247384 Thu Jun 10 19:36:07 MDT 2021
-| Date                      : Mon Oct  6 13:00:00 2025
+| Date                      : Tue Oct  7 17:07:34 2025
 | Host                      : b04p9 running 64-bit Ubuntu 24.04.3 LTS
 | Command                   : report_io -file toplevel_io_placed.rpt
 | Design                    : toplevel
@@ -25,7 +25,7 @@ Table of Contents
 +---------------+
 | Total User IO |
 +---------------+
-|            44 |
+|            45 |
 +---------------+
 
 

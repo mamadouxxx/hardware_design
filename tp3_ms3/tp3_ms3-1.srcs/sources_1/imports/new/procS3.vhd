@@ -24,11 +24,11 @@ use IEEE.std_logic_unsigned.ALL;
 
 entity procS3 is
     Port (
-        clk   : in  STD_LOGIC;
-        clr : in  STD_LOGIC;
-        continue : in STD_LOGIC;
-        Din    : in  STD_LOGIC_VECTOR(15 downto 0);
-        Dout1, Dout2   : out STD_LOGIC_VECTOR(15 downto 0)
+        clk             : in  STD_LOGIC;
+        clr             : in  STD_LOGIC;
+        continue        : in STD_LOGIC;
+        Din             : in  STD_LOGIC_VECTOR(15 downto 0);
+        Dout1, Dout2    : out STD_LOGIC_VECTOR(15 downto 0)
     );
 end procS3;
 
@@ -51,10 +51,11 @@ architecture Behavioral of procS3 is
             instr   : in std_logic_vector(15 downto 0);
             COinc   : out  STD_LOGIC;
             RIload  : out std_logic;
-            RI2B : out std_logic;
+            RI2B    : out std_logic;
+            B2CO    : out std_logic;
+            op      : out std_logic_vector(3 downto 0);  -- numéro de fonction ALU
             source  : out std_logic_vector(3 downto 0);
-            dest    : out std_logic_vector(3 downto 0);
-            op      : out std_logic_vector(3 downto 0)  -- numéro de fonction ALU
+            dest    : out std_logic_vector(3 downto 0)
         );
      end component;
      
@@ -81,7 +82,7 @@ architecture Behavioral of procS3 is
             S  : out STD_LOGIC_VECTOR(15 downto 0)
         );
     end component;
-        
+      
     -- Bus interne
     signal bu   : std_logic_vector(15 downto 0);
     signal B2R  : std_logic_vector(15 downto 0) := (others => '0');    -- sortie du décodeur dest
@@ -110,6 +111,7 @@ architecture Behavioral of procS3 is
         port map (
             clk     => clk,
             instr   => instr_reg,
+            continue => continue,
             COinc   => COinc,
             RIload  => RIload,
             B2CO    => B2CO,

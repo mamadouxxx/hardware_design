@@ -35,6 +35,7 @@ entity fsm_decode is
     Port (
     clk     : in  STD_LOGIC;
     instr   : in std_logic_vector(15 downto 0);
+    continue: in std_logic;
     COinc   : out  STD_LOGIC;
     RIload  : out std_logic;
     RI2B    : out std_logic;
@@ -51,7 +52,8 @@ architecture Behavioral of fsm_decode is
 type state_type is (
     LOAD,
     DECODE,
-    EXECUTE
+    EXECUTE,
+    PAUSE
 );
 
 signal state, next_state : state_type;
@@ -63,11 +65,8 @@ signal dest_i    : std_logic_vector(3 downto 0);
 signal op_i : std_logic_vector(3 downto 0);
 signal RI2B_i : std_logic;
 signal opcode : std_logic_vector(3 downto 0);
-signal instr_reg : std_logic_vector(15 downto 0);
 
 begin
-
-    instr_reg <= instr;
 
     -- Synchronous process: updates state and outputs
     SYNC_PROC: process(clk)
@@ -88,7 +87,7 @@ begin
     end process;
      
      -- Moore State-Machine: outputs depend on state only
-    OUTPUT_DECODE: process(state, instr, clk)
+    OUTPUT_DECODE: process(state, instr)
     begin
         -- valeurs par défaut
         COinc_i <= '0';
@@ -98,34 +97,41 @@ begin
         op_i <= (others => '0');
         source_i  <= (others => '0');
         dest_i    <= (others => '0');
-        opcode <= instr_reg(15 downto 12);    -- extraction du code opération
+        opcode <= instr(15 downto 12);    -- extraction du code opération
         
         case state is
+        
             when LOAD =>
                 RIload_i <= '1';  -- on charge l'instruction depuis la mémoire dans RI
                 B2CO_i    <= '0';
                 COinc_i  <= '0';  -- pas d'incrément du PC ici
                 RI2B_i    <= '1';
+                
             when DECODE =>
                 if opcode = "0000" then
                     -- instruction MOV
-                    source_i <= instr_reg(7 downto 4);
-                    dest_i   <= instr_reg(3 downto 0);
+                    source_i <= instr(7 downto 4);
+                    dest_i   <= instr(3 downto 0);
                     RI2B_i    <= '1';
                 elsif opcode = "0001" then
                     -- instruction ALU
                     dest_i   <= "1011";  -- registre destination
                     RI2B_i   <= '1';
-                    op_i     <= instr_reg(11 downto 8); -- code ALU
+                    op_i     <= instr(11 downto 8); -- code ALU
                 end if;
                 RIload_i  <= '1';
                 B2CO_i    <= '0';
-                COinc_i   <= '0';   -- incrément du PC                   
+                COinc_i   <= '0';   -- incrément du PC        
+                           
             when EXECUTE =>
                 RI2B_i    <= '1';
                 RIload_i  <= '0';
                 COinc_i   <= '1';
                 B2CO_i    <= '1';
+                
+            when PAUSE =>
+                
+            
         end case;
     end process;
 
@@ -139,7 +145,13 @@ begin
             when DECODE =>
                 next_state <= EXECUTE;
             when EXECUTE =>
-                next_state <= LOAD;  
+                next_state <= LOAD;
+            when PAUSE =>
+                if continue = '0' then 
+                    next_state <= EXECUTE;
+                else
+                    next_state <= PAUSE;
+                end if;
         end case;
     end process;
 
