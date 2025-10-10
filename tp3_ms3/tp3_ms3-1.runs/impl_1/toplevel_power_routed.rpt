@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2021.1 (lin64) Build 3247384 Thu Jun 10 19:36:07 MDT 2021
-| Date             : Fri Oct 10 15:37:23 2025
+| Date             : Fri Oct 10 16:06:43 2025
 | Host             : b04p9 running 64-bit Ubuntu 24.04.3 LTS
 | Command          : report_power -file toplevel_power_routed.rpt -pb toplevel_power_summary_routed.pb -rpx toplevel_power_routed.rpx
 | Design           : toplevel
@@ -53,13 +53,13 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.001 |        3 |       --- |             --- |
-| Slice Logic    |    <0.001 |      634 |       --- |             --- |
-|   LUT as Logic |    <0.001 |      250 |     20800 |            1.20 |
-|   Register     |    <0.001 |      275 |     41600 |            0.66 |
-|   CARRY4       |    <0.001 |       15 |      8150 |            0.18 |
+| Slice Logic    |    <0.001 |      647 |       --- |             --- |
+|   LUT as Logic |    <0.001 |      255 |     20800 |            1.23 |
+|   Register     |    <0.001 |      279 |     41600 |            0.67 |
+|   CARRY4       |    <0.001 |       20 |      8150 |            0.25 |
 |   F7/F8 Muxes  |    <0.001 |        8 |     32600 |            0.02 |
 |   Others       |     0.000 |       26 |       --- |             --- |
-| Signals        |    <0.001 |      556 |       --- |             --- |
+| Signals        |    <0.001 |      565 |       --- |             --- |
 | I/O            |     0.012 |       45 |       106 |           42.45 |
 | Static Power   |     0.072 |          |           |                 |
 | Total          |     0.086 |          |           |                 |
@@ -142,7 +142,7 @@ Table of Contents
 | Name          | Power (W) |
 +---------------+-----------+
 | toplevel      |     0.014 |
-|   Inst_procS3 |     0.002 |
+|   Inst_procS3 |     0.001 |
 +---------------+-----------+
 
 

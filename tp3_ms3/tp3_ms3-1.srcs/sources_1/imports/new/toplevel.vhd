@@ -67,20 +67,22 @@ begin
         
     led <= output1;
     
-    Inst_pause_pulse: btn_pulse port map (
-        clk     => clk,
-        inp     => btnR,
-        E       => E190_i,
-        outp    => continue_i
-    );
-    
-    Inst_E190: E190 port map (
-        clk     => clk,
-        reset   => '0',
-        E190    => E190_i,
-        clk190  => clkdiv190
-    );
-    
+    Inst_pause_pulse : btn_pulse
+        port map (
+            clk  => clk,
+            inp  => btnR,
+            E    => E190_i,     -- horloge lente 190 Hz
+            outp => continue_i  -- impulsion "continue"
+        );
+        
+    Inst_E190 : E190
+        port map (
+            clk     => clk,
+            reset   => '0',
+            E190    => E190_i,
+            clk190  => clkdiv190
+        );
+        
     Inst_afficheur : afficheur port map (
         data => output2,
         anodes => an,
