@@ -105,8 +105,8 @@ architecture Behavioral of procS3 is
     signal alu_op       : std_logic_vector(3 downto 0);
     signal alu_a, alu_b : std_logic_vector(15 downto 0);
  
-    begin
-            
+begin
+        
     fsm_decode: entity work.fsm_decode
         port map (
             clk     => clk,
