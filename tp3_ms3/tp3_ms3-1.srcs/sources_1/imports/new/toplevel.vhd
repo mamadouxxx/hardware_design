@@ -4,7 +4,7 @@ use IEEE.STD_LOGIC_1164.ALL;
 entity toplevel is
   Port ( clk    : in std_logic;
          sw     : in std_logic_vector(15 downto 0);
-         BtnR   : in std_logic;
+         btnR   : in std_logic;
          led    : out std_logic_vector(15 downto 0);
          seg    : out std_logic_vector(6 downto 0);
          an     : out std_logic_vector(3 downto 0));
@@ -51,7 +51,7 @@ architecture Behavioral of toplevel is
   signal output2    : std_logic_vector(15 downto 0);
   signal clkdiv190  : std_logic;
   signal E190_i     : std_logic;
-  signal continue   : std_logic;
+  signal continue_i   : std_logic;
   signal byte       : std_logic_vector(3 downto 0);
   
 begin
@@ -60,7 +60,7 @@ begin
         Din => sw,
         clk => clk,
         clr => '0',
-        continue => continue,
+        continue => continue_i,
         Dout1 => output1,
         Dout2 => output2
     );
@@ -69,9 +69,9 @@ begin
     
     Inst_pause_pulse: btn_pulse port map (
         clk     => clk,
-        inp     => BtnR,
+        inp     => btnR,
         E       => E190_i,
-        outp    => continue
+        outp    => continue_i
     );
     
     Inst_E190: E190 port map (

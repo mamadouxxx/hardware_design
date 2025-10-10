@@ -87,7 +87,7 @@ begin
     end process;
      
      -- Moore State-Machine: outputs depend on state only
-    OUTPUT_DECODE: process(state, instr)
+    OUTPUT_DECODE: process(state, instr, continue)
     begin
         -- valeurs par défaut
         COinc_i <= '0';
@@ -98,6 +98,8 @@ begin
         source_i  <= (others => '0');
         dest_i    <= (others => '0');
         opcode <= instr(15 downto 12);    -- extraction du code opération
+        source_i <= instr(7 downto 4);
+        dest_i   <= instr(3 downto 0);
         
         case state is
         
@@ -108,21 +110,25 @@ begin
                 RI2B_i    <= '1';
                 
             when DECODE =>
+                RIload_i  <= '1';
+                B2CO_i    <= '0';
+                COinc_i   <= '0'; 
+                RI2B_i    <= '1';
                 if opcode = "0000" then
                     -- instruction MOV
-                    source_i <= instr(7 downto 4);
-                    dest_i   <= instr(3 downto 0);
                     RI2B_i    <= '1';
+                    
                 elsif opcode = "0001" then
                     -- instruction ALU
                     dest_i   <= "1011";  -- registre destination
-                    RI2B_i   <= '1';
                     op_i     <= instr(11 downto 8); -- code ALU
+                    
+                elsif opcode = "1111" then
+                    -- instruction PAUSE
+                    COinc_i  <= '0';  -- ne pas avancer le PC
+                    B2CO_i   <= '0';
                 end if;
-                RIload_i  <= '1';
-                B2CO_i    <= '0';
-                COinc_i   <= '0';   -- incrément du PC        
-                           
+                                          
             when EXECUTE =>
                 RI2B_i    <= '1';
                 RIload_i  <= '0';
@@ -130,24 +136,31 @@ begin
                 B2CO_i    <= '1';
                 
             when PAUSE =>
-                
-            
+--                -- On reste bloqué tant que continue = '0'
+
         end case;
     end process;
 
     -- Next-state logic
-    NEXT_STATE_DECODE: process(state)
+    NEXT_STATE_DECODE: process(state, continue)
     begin
     next_state <= state;
         case state is
             when LOAD =>
                 next_state <= DECODE;
+                
             when DECODE =>
-                next_state <= EXECUTE;
+                if opcode = "1111" then
+                    next_state <= PAUSE;
+                else
+                    next_state <= EXECUTE;
+                end if;
+                
             when EXECUTE =>
                 next_state <= LOAD;
+                
             when PAUSE =>
-                if continue = '0' then 
+                if continue = '1' then 
                     next_state <= EXECUTE;
                 else
                     next_state <= PAUSE;
