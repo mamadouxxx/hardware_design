@@ -3,8 +3,8 @@
 # SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
 # IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
 # SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-# Start of session at: Sun Oct 12 14:28:13 2025
-# Process ID         : 7060
+# Start of session at: Sun Oct 12 15:23:39 2025
+# Process ID         : 29576
 # Current directory  : C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3-1.runs/dist_mem_gen_0_synth_1
 # Command line       : vivado.exe -log dist_mem_gen_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source dist_mem_gen_0.tcl
 # Log file           : C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3-1.runs/dist_mem_gen_0_synth_1/dist_mem_gen_0.vds
@@ -19,6 +19,6 @@
 # Host memory        : 16468 MB
 # Swap memory        : 6174 MB
 # Total Virtual      : 22643 MB
-# Available Virtual  : 8723 MB
+# Available Virtual  : 10487 MB
 #-----------------------------------------------------------
 source dist_mem_gen_0.tcl -notrace
