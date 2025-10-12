@@ -33,55 +33,6 @@ entity procS3 is
 end procS3;
 
 architecture Behavioral of procS3 is
-
-    component registre is
-        Port (
-            d       : in  STD_LOGIC_VECTOR(15 downto 0);
-            q       : out STD_LOGIC_VECTOR(15 downto 0);
-            qinside : out STD_LOGIC_VECTOR(15 downto 0);
-            B2R     : in  STD_LOGIC;
-            R2B     : in  STD_LOGIC;
-            clk     : in  STD_LOGIC
-        );
-    end component;
- 
-    component fsm is
-        Port (
-            clk     : in  STD_LOGIC;
-            instr   : in std_logic_vector(15 downto 0);
-            COinc   : out  STD_LOGIC;
-            RIload  : out std_logic;
-            RI2B    : out std_logic;
-            B2CO    : out std_logic;
-            op      : out std_logic_vector(3 downto 0);  -- numéro de fonction ALU
-            source  : out std_logic_vector(3 downto 0);
-            dest    : out std_logic_vector(3 downto 0)
-        );
-     end component;
-     
-     component D4_16E is
-        Port (
-            A   : in  std_logic_vector(3 downto 0);  -- numéro du registre source
-            E : in  STD_LOGIC;
-            D : out std_logic_vector(15 downto 0)  -- fils R2B
-        );
-     end component;
-
-     component dist_mem_gen_0 is
-        port (
-            a : in std_logic_vector(7 downto 0);
-            spo : out std_logic_vector(15 downto 0)
-        );
-     end component;
-
-    component alu is
-        port(
-            A  : in  STD_LOGIC_VECTOR(15 downto 0);
-            B  : in  STD_LOGIC_VECTOR(15 downto 0);
-            op : in  STD_LOGIC_VECTOR(3 downto 0);
-            S  : out STD_LOGIC_VECTOR(15 downto 0)
-        );
-    end component;
       
     -- Bus interne
     signal bu   : std_logic_vector(15 downto 0);
@@ -101,10 +52,12 @@ architecture Behavioral of procS3 is
     signal B2CO               : std_logic;
     signal B2R7seg            : std_logic;
 
-    signal alu_result   : std_logic_vector(15 downto 0);
-    signal alu_op       : std_logic_vector(3 downto 0);
-    signal alu_a, alu_b : std_logic_vector(15 downto 0);
- 
+    signal alu_result         : std_logic_vector(15 downto 0);
+    signal alu_op             : std_logic_vector(3 downto 0);
+    signal alu_a, alu_b       : std_logic_vector(15 downto 0);
+    signal RIload_MVI         : std_logic;
+    signal RI_MVI2B           : std_logic;
+    
 begin
         
     fsm_decode: entity work.fsm_decode
@@ -115,6 +68,8 @@ begin
             COinc   => COinc,
             RIload  => RIload,
             B2CO    => B2CO,
+            RIload_MVI => RIload_MVI,
+            RI_MVI2B    => RI_MVI2B,
             source  => src_decode,      -- signal interne vers décodeur source
             dest    => dest_decode,      -- signal interne vers décodeur destination
             RI2B    => Ri2B,
@@ -144,6 +99,16 @@ begin
             S  => alu_result       -- résultat de l'ALU
         );
     
+    registre_RI: entity work.registre_RI
+        port map(
+            clk     => clk,
+            d       => Rom_bus,
+            q       => bu,
+            qinside => open,
+            B2R     => RIload_MVI,
+            R2B     => RI_MVI2B
+        );
+        
     -- Instance registre R1
     R1: entity work.registre
         port map (

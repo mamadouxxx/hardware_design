@@ -1,8 +1,8 @@
-Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
-----------------------------------------------------------------------------------------------------------------------------------------------
-| Tool Version     : Vivado v.2021.1 (lin64) Build 3247384 Thu Jun 10 19:36:07 MDT 2021
-| Date             : Fri Oct 10 16:54:02 2025
-| Host             : b04p9 running 64-bit Ubuntu 24.04.3 LTS
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
+| Date             : Sun Oct 12 14:30:57 2025
+| Host             : LAPTOP-RU5MPQFG running 64-bit major release  (build 9200)
 | Command          : report_power -file toplevel_power_routed.rpt -pb toplevel_power_summary_routed.pb -rpx toplevel_power_routed.rpx
 | Design           : toplevel
 | Device           : xc7a35tcpg236-1
@@ -10,7 +10,7 @@ Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 | Grade            : commercial
 | Process          : typical
 | Characterization : Production
-----------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------------------------
 
 Power Report
 
@@ -53,13 +53,13 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.001 |        3 |       --- |             --- |
-| Slice Logic    |    <0.001 |      647 |       --- |             --- |
-|   LUT as Logic |    <0.001 |      255 |     20800 |            1.23 |
-|   Register     |    <0.001 |      279 |     41600 |            0.67 |
-|   CARRY4       |    <0.001 |       20 |      8150 |            0.25 |
+| Slice Logic    |    <0.001 |      609 |       --- |             --- |
+|   LUT as Logic |    <0.001 |      229 |     20800 |            1.10 |
+|   Register     |    <0.001 |      283 |     41600 |            0.68 |
+|   CARRY4       |    <0.001 |       15 |      8150 |            0.18 |
 |   F7/F8 Muxes  |    <0.001 |        8 |     32600 |            0.02 |
-|   Others       |     0.000 |       26 |       --- |             --- |
-| Signals        |    <0.001 |      565 |       --- |             --- |
+|   Others       |     0.000 |       27 |       --- |             --- |
+| Signals        |    <0.001 |      517 |       --- |             --- |
 | I/O            |     0.012 |       45 |       106 |           42.45 |
 | Static Power   |     0.072 |          |           |                 |
 | Total          |     0.086 |          |           |                 |
@@ -142,7 +142,7 @@ Table of Contents
 | Name          | Power (W) |
 +---------------+-----------+
 | toplevel      |     0.014 |
-|   Inst_procS3 |     0.001 |
+|   Inst_procS3 |     0.002 |
 +---------------+-----------+
 
 

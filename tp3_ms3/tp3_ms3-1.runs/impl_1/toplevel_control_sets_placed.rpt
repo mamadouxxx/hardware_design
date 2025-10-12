@@ -1,12 +1,12 @@
-Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
--------------------------------------------------------------------------------------
-| Tool Version : Vivado v.2021.1 (lin64) Build 3247384 Thu Jun 10 19:36:07 MDT 2021
-| Date         : Fri Oct 10 16:53:53 2025
-| Host         : b04p9 running 64-bit Ubuntu 24.04.3 LTS
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
+| Date         : Sun Oct 12 14:30:29 2025
+| Host         : LAPTOP-RU5MPQFG running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file toplevel_control_sets_placed.rpt
 | Design       : toplevel
 | Device       : xc7a35t
--------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------
 
 Control Set Information
 
@@ -27,7 +27,7 @@ Table of Contents
 |    Minimum number of control sets                        |    18 |
 |    Addition due to synthesis replication                 |     0 |
 |    Addition due to physical synthesis replication        |     0 |
-| Unused register locations in slices containing registers |    25 |
+| Unused register locations in slices containing registers |    21 |
 +----------------------------------------------------------+-------+
 * Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
 ** Run report_qor_suggestions for automated merging and remapping suggestions
@@ -40,8 +40,8 @@ Table of Contents
 |       Fanout       | Count |
 +--------------------+-------+
 | Total control sets |    18 |
-| >= 0 to < 4        |     2 |
-| >= 4 to < 6        |     0 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |     1 |
 | >= 6 to < 8        |     0 |
 | >= 8 to < 10       |     1 |
 | >= 10 to < 12      |     1 |
@@ -58,10 +58,10 @@ Table of Contents
 +--------------+-----------------------+------------------------+-----------------+--------------+
 | Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
 +--------------+-----------------------+------------------------+-----------------+--------------+
-| No           | No                    | No                     |              64 |           18 |
+| No           | No                    | No                     |              63 |           20 |
 | No           | No                    | Yes                    |               0 |            0 |
-| No           | Yes                   | No                     |               1 |            1 |
-| Yes          | No                    | No                     |             214 |           88 |
+| No           | Yes                   | No                     |               2 |            1 |
+| Yes          | No                    | No                     |             218 |           84 |
 | Yes          | No                    | Yes                    |               0 |            0 |
 | Yes          | Yes                   | No                     |               0 |            0 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
@@ -70,27 +70,27 @@ Table of Contents
 4. Detailed Control Set Information
 -----------------------------------
 
-+----------------+-----------------------------------------+-----------------------------+------------------+----------------+--------------+
-|  Clock Signal  |              Enable Signal              |       Set/Reset Signal      | Slice Load Count | Bel Load Count | Bels / Slice |
-+----------------+-----------------------------------------+-----------------------------+------------------+----------------+--------------+
-|  clk_IBUF_BUFG |                                         | Inst_procS3/fsm_decode/Q[1] |                1 |              1 |         1.00 |
-|  clk_IBUF_BUFG | Inst_E190/E[0]                          |                             |                1 |              1 |         1.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/COinc_reg_0[0]   |                             |                3 |              8 |         2.67 |
-|  Inst_E190/CLK |                                         |                             |                2 |             10 |         5.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/E[0]             |                             |                3 |             13 |         4.33 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[0]_1[0] |                             |                4 |             16 |         4.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_7[0] |                             |               11 |             16 |         1.45 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_5[0] |                             |                8 |             16 |         2.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_6[0] |                             |                4 |             16 |         4.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_4[0] |                             |                5 |             16 |         3.20 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_2[0] |                             |                7 |             16 |         2.29 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_1[0] |                             |                6 |             16 |         2.67 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[1]_0[0] |                             |                6 |             16 |         2.67 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[0]_2[0] |                             |                9 |             16 |         1.78 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[2]_0[0] |                             |                8 |             16 |         2.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[0]_0[0] |                             |                4 |             16 |         4.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_3[0] |                             |                9 |             16 |         1.78 |
-|  clk_IBUF_BUFG |                                         |                             |               16 |             54 |         3.38 |
-+----------------+-----------------------------------------+-----------------------------+------------------+----------------+--------------+
++-------------------+-----------------------------------------+-----------------------------+------------------+----------------+--------------+
+|    Clock Signal   |              Enable Signal              |       Set/Reset Signal      | Slice Load Count | Bel Load Count | Bels / Slice |
++-------------------+-----------------------------------------+-----------------------------+------------------+----------------+--------------+
+|  clk_IBUF_BUFG    |                                         | Inst_procS3/fsm_decode/Q[1] |                1 |              2 |         2.00 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/E[0]             |                             |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/COinc_reg_0[0]   |                             |                3 |              8 |         2.67 |
+|  Inst_E190/out[0] |                                         |                             |                4 |             10 |         2.50 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/RIload_reg_0[0]  |                             |                2 |             13 |         6.50 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[0]_0[0] |                             |                5 |             16 |         3.20 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[0]_1[0] |                             |                4 |             16 |         4.00 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[2]_0[0] |                             |                4 |             16 |         4.00 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[3]_1[0] |                             |                8 |             16 |         2.00 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[3]_2[0] |                             |                5 |             16 |         3.20 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[3]_3[0] |                             |                7 |             16 |         2.29 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[1]_0[0] |                             |                6 |             16 |         2.67 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[0]_2[0] |                             |               11 |             16 |         1.45 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[3]_5[0] |                             |                6 |             16 |         2.67 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[3]_7[0] |                             |               12 |             16 |         1.33 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[3]_4[0] |                             |                6 |             16 |         2.67 |
+|  clk_IBUF_BUFG    | Inst_procS3/fsm_decode/dest_reg[3]_6[0] |                             |                4 |             16 |         4.00 |
+|  clk_IBUF_BUFG    |                                         |                             |               16 |             53 |         3.31 |
++-------------------+-----------------------------------------+-----------------------------+------------------+----------------+--------------+
 
 

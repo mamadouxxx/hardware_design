@@ -3,6 +3,7 @@ s/\(.*\)/\U\1/
 s/BEGIN/memory_initialization_radix=16; \nmemory_initialization_vector= \n 0000/
 s/MOV/00/
 s/ADD/11/
+s/MVI/0010/
 s/NOP/0000/
 s/ZERO/0/
 s/R1/1/
