@@ -33,19 +33,19 @@ use IEEE.STD_LOGIC_1164.ALL;
 
 entity fsm_decode is
     Port (
-    clk             : in  STD_LOGIC;
-    instr           : in std_logic_vector(15 downto 0);
-    continue        : in std_logic;
-    COinc           : out  STD_LOGIC;
-    RIload          : out std_logic;
-    RI2B            : out std_logic;
-    RI_MVI2B        : out std_logic;
-    RIload_MVI      : out std_logic;
-    B2CO            : out std_logic;
-    op              : out std_logic_vector(3 downto 0);  -- numéro de fonction ALU
-    source          : out std_logic_vector(3 downto 0);
-    dest            : out std_logic_vector(3 downto 0);
-    test_Z, test_NZ, E_alu: out  std_logic
+        clk             : in  STD_LOGIC;
+        instr           : in std_logic_vector(15 downto 0);
+        continue        : in std_logic;
+        COinc           : out  STD_LOGIC;
+        RIload          : out std_logic;
+        RI2B            : out std_logic;
+        RI_MVI2B        : out std_logic;
+        RIload_MVI      : out std_logic;
+        B2CO            : out std_logic;
+        op              : out std_logic_vector(3 downto 0);  -- numéro de fonction ALU
+        source          : out std_logic_vector(3 downto 0);
+        dest            : out std_logic_vector(3 downto 0);
+        test_Z, test_NZ, E_alu: out  std_logic
     );
 end fsm_decode;
 
@@ -85,6 +85,9 @@ begin
             B2CO    <= B2CO_i;
             RI2B    <= RI2B_i;
             op      <= op_i;
+            E_alu   <= E_alu_i;
+            test_Z  <= test_Z_i;
+            test_NZ <= test_NZ_i;
             source  <= source_i;
             dest    <= dest_i;
             
@@ -108,7 +111,7 @@ begin
         source_i <= instr(7 downto 4);
         dest_i   <= instr(3 downto 0);
         op_i <= (others => '0');
-        
+
         case state is
         
             when LOAD =>
@@ -125,12 +128,11 @@ begin
                 if opcode = "0000" then
                     -- instruction MOV
                     RI2B_i    <= '1';
-                    
                 elsif opcode = "0001" then
                     -- instruction ALU
                     dest_i   <= "1011";  -- registre destination
                     op_i     <= instr(11 downto 8); -- code ALU
-                    
+                    E_alu_i <=  '1';
                 elsif opcode = "1111" then
                     -- instruction PAUSE
                     COinc_i  <= '0';  -- ne pas avancer le PC
@@ -139,6 +141,12 @@ begin
                     -- instruction MVI
                     source_i <= "0000";
                     RI_MVI2B_i      <= '1';
+                elsif opcode = "0011" then
+                    -- instruction MVZ
+                    test_Z_i <= '1';
+                elsif opcode = "0100" then
+                    -- instruction MNZ
+                    test_NZ_i <= '1';
                 end if;
                                           
             when EXECUTE =>
@@ -149,7 +157,8 @@ begin
                 
                 if opcode = "0010" then
                     RI_MVI2B_i <= '1';
-                end if;                
+                end if;
+                                
             when PAUSE =>
 --                -- On reste bloqué tant que continue = '0'
 

@@ -56,9 +56,22 @@ architecture Behavioral of procS3 is
     signal alu_op             : std_logic_vector(3 downto 0);
     signal alu_a, alu_b       : std_logic_vector(15 downto 0);
     signal RI_MVI2B           : std_logic;
-    
+    signal a                  : std_logic_vector(15 downto 0);
+    signal test_Z, test_NZ, E_alu:  std_logic;
+    signal or16 : std_logic;
+    signal S : std_logic;
+
 begin
-        
+
+    or16 <= a(15) or a(14) or a(13) or a(12) or
+             a(11) or a(10) or a(9) or a(8) or
+             a(7)  or a(6)  or a(5) or a(4) or
+             a(3)  or a(2)  or a(1) or a(0);
+
+    S <= (test_Z and (not or16))    or   -- résultat = 0 et instruction MZ
+         (test_NZ and or16)         or          -- résultat ≠ 0 et instruction MNZ
+         (not(test_Z or test_NZ));
+
     fsm_decode: entity work.fsm_decode
         port map (
             clk     => clk,
@@ -71,6 +84,9 @@ begin
             source  => src_decode,      -- signal interne vers décodeur source
             dest    => dest_decode,      -- signal interne vers décodeur destination
             RI2B    => Ri2B,
+            test_Z  => test_Z,
+            test_NZ => test_NZ,
+            E_alu   => E_alu,
             op      => alu_op
         );
     
@@ -92,6 +108,7 @@ begin
         port map (
             A  => alu_a,           -- opérande 1
             clk => clk,
+            enableAlu => E_alu,
             B  => alu_b,           -- opérande 2
             op => alu_op,          -- code de l'opération
             S  => alu_result       -- résultat de l'ALU
@@ -233,7 +250,7 @@ begin
         port map (
             d       => alu_result,
             q       => bu,
-            qinside => open,
+            qinside => a,
             B2R     => B2R(11),
             R2B     => R2B(11),
             clk     => clk
