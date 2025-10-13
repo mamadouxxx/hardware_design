@@ -55,7 +55,6 @@ architecture Behavioral of procS3 is
     signal alu_result         : std_logic_vector(15 downto 0);
     signal alu_op             : std_logic_vector(3 downto 0);
     signal alu_a, alu_b       : std_logic_vector(15 downto 0);
-    signal RIload_MVI         : std_logic;
     signal RI_MVI2B           : std_logic;
     
 begin
@@ -68,7 +67,6 @@ begin
             COinc   => COinc,
             RIload  => RIload,
             B2CO    => B2CO,
-            RIload_MVI => RIload_MVI,
             RI_MVI2B    => RI_MVI2B,
             source  => src_decode,      -- signal interne vers décodeur source
             dest    => dest_decode,      -- signal interne vers décodeur destination
@@ -105,7 +103,7 @@ begin
             d       => instr_reg,
             q       => bu,
             qinside => open,
-            B2R     => RIload_MVI,
+            B2R     => RIload,
             R2B     => RI_MVI2B
         );
         

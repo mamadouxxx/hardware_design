@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2021.1 (lin64) Build 3247384 Thu Jun 10 19:36:07 MDT 2021
-| Date         : Mon Oct 13 08:43:24 2025
+| Date         : Mon Oct 13 09:16:40 2025
 | Host         : b04p9 running 64-bit Ubuntu 24.04.3 LTS
 | Command      : report_control_sets -verbose -file toplevel_control_sets_placed.rpt
 | Design       : toplevel
@@ -23,11 +23,11 @@ Table of Contents
 +----------------------------------------------------------+-------+
 |                          Status                          | Count |
 +----------------------------------------------------------+-------+
-| Total control sets                                       |    12 |
-|    Minimum number of control sets                        |    12 |
+| Total control sets                                       |    11 |
+|    Minimum number of control sets                        |    11 |
 |    Addition due to synthesis replication                 |     0 |
 |    Addition due to physical synthesis replication        |     0 |
-| Unused register locations in slices containing registers |    34 |
+| Unused register locations in slices containing registers |    24 |
 +----------------------------------------------------------+-------+
 * Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
 ** Run report_qor_suggestions for automated merging and remapping suggestions
@@ -39,15 +39,15 @@ Table of Contents
 +--------------------+-------+
 |       Fanout       | Count |
 +--------------------+-------+
-| Total control sets |    12 |
+| Total control sets |    11 |
 | >= 0 to < 4        |     2 |
-| >= 4 to < 6        |     1 |
+| >= 4 to < 6        |     0 |
 | >= 6 to < 8        |     0 |
-| >= 8 to < 10       |     2 |
+| >= 8 to < 10       |     1 |
 | >= 10 to < 12      |     1 |
 | >= 12 to < 14      |     0 |
 | >= 14 to < 16      |     0 |
-| >= 16              |     6 |
+| >= 16              |     7 |
 +--------------------+-------+
 * Control sets can be remapped at either synth_design or opt_design
 
@@ -58,10 +58,10 @@ Table of Contents
 +--------------+-----------------------+------------------------+-----------------+--------------+
 | Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
 +--------------+-----------------------+------------------------+-----------------+--------------+
-| No           | No                    | No                     |              46 |           12 |
+| No           | No                    | No                     |              46 |           11 |
 | No           | No                    | Yes                    |               0 |            0 |
-| No           | Yes                   | No                     |               2 |            2 |
-| Yes          | No                    | No                     |             102 |           34 |
+| No           | Yes                   | No                     |               1 |            1 |
+| Yes          | No                    | No                     |             105 |           30 |
 | Yes          | No                    | Yes                    |               0 |            0 |
 | Yes          | Yes                   | No                     |               0 |            0 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
@@ -70,21 +70,20 @@ Table of Contents
 4. Detailed Control Set Information
 -----------------------------------
 
-+----------------+--------------------------------------------+-----------------------------+------------------+----------------+--------------+
-|  Clock Signal  |                Enable Signal               |       Set/Reset Signal      | Slice Load Count | Bel Load Count | Bels / Slice |
-+----------------+--------------------------------------------+-----------------------------+------------------+----------------+--------------+
-|  clk_IBUF_BUFG | Inst_E190/E[0]                             |                             |                1 |              1 |         1.00 |
-|  clk_IBUF_BUFG |                                            | Inst_procS3/fsm_decode/Q[1] |                2 |              2 |         1.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/RIload_MVI_reg_0[0] |                             |                1 |              4 |         4.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/COinc_reg_0[0]      |                             |                2 |              8 |         4.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/E[0]                |                             |                2 |              9 |         4.50 |
-|  Inst_E190/CLK |                                            |                             |                2 |             10 |         5.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[0]_0[0]    |                             |                4 |             16 |         4.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_1[0]    |                             |                5 |             16 |         3.20 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_4[0]    |                             |                7 |             16 |         2.29 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_6[0]    |                             |                8 |             16 |         2.00 |
-|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_5[0]    |                             |                4 |             16 |         4.00 |
-|  clk_IBUF_BUFG |                                            |                             |               10 |             36 |         3.60 |
-+----------------+--------------------------------------------+-----------------------------+------------------+----------------+--------------+
++----------------+-----------------------------------------+-----------------------------+------------------+----------------+--------------+
+|  Clock Signal  |              Enable Signal              |       Set/Reset Signal      | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------+-----------------------------------------+-----------------------------+------------------+----------------+--------------+
+|  clk_IBUF_BUFG |                                         | Inst_procS3/fsm_decode/Q[1] |                1 |              1 |         1.00 |
+|  clk_IBUF_BUFG | Inst_E190/E[0]                          |                             |                1 |              1 |         1.00 |
+|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/COinc_reg_0[0]   |                             |                3 |              8 |         2.67 |
+|  Inst_E190/CLK |                                         |                             |                2 |             10 |         5.00 |
+|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/E[0]             |                             |                4 |             16 |         4.00 |
+|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[0]_0[0] |                             |                2 |             16 |         8.00 |
+|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_1[0] |                             |                6 |             16 |         2.67 |
+|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_6[0] |                             |                5 |             16 |         3.20 |
+|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_5[0] |                             |                5 |             16 |         3.20 |
+|  clk_IBUF_BUFG | Inst_procS3/fsm_decode/dest_reg[3]_4[0] |                             |                4 |             16 |         4.00 |
+|  clk_IBUF_BUFG |                                         |                             |                9 |             36 |         4.00 |
++----------------+-----------------------------------------+-----------------------------+------------------+----------------+--------------+
 
 

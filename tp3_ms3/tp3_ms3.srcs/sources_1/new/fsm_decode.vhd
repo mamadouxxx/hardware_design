@@ -62,7 +62,6 @@ type state_type is (
 signal state, next_state    : state_type;
 signal COinc_i              : std_logic;
 signal RIload_i             : std_logic;
-signal RIload_MVI_i         : std_logic;
 signal B2CO_i               : std_logic;
 signal source_i             : std_logic_vector(3 downto 0) := (others => '0');
 signal dest_i               : std_logic_vector(3 downto 0) := (others => '0');
@@ -82,7 +81,6 @@ begin
             state   <= next_state;
             RIload  <= RIload_i;
             RI_MVI2B <= RI_MVI2B_i;
-            RIload_MVI <= RIload_MVI_i;
             COinc   <= COinc_i;
             B2CO    <= B2CO_i;
             RI2B    <= RI2B_i;
@@ -102,7 +100,6 @@ begin
         RIload_i        <= '0';
         B2CO_i          <= '0';
         RI2B_i          <= '0';
-        RIload_MVI_i    <= '0';
         RI_MVI2B_i      <= '0';
         E_alu_i      <= '0';
         test_Z_i     <= '0';
@@ -141,7 +138,6 @@ begin
                 elsif opcode = "0010" then
                     -- instruction MVI
                     source_i <= "0000";
-                    RIload_MVI_i    <= '1';
                     RI_MVI2B_i      <= '1';
                 end if;
                                           
@@ -152,7 +148,6 @@ begin
                 B2CO_i    <= '0';
                 
                 if opcode = "0010" then
-                    RIload_MVI_i    <= '0';
                     RI_MVI2B_i <= '1';
                 end if;                
             when PAUSE =>
