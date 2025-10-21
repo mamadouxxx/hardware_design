@@ -40,7 +40,6 @@ entity fsm_decode is
         RIload          : out std_logic;
         RI2B            : out std_logic;
         RI_MVI2B        : out std_logic;
-        RIload_MVI      : out std_logic;
         B2CO            : out std_logic;
         op              : out std_logic_vector(3 downto 0);  -- numéro de fonction ALU
         source          : out std_logic_vector(3 downto 0);
@@ -115,9 +114,10 @@ begin
         case state is
         
             when LOAD =>
+                RI_MVI2B_i <= '0';
                 RIload_i <= '1';  -- on charge l'instruction depuis la mémoire dans RI
                 B2CO_i   <= '1';
-                COinc_i  <= '1';  -- pas d'incrément du PC ici
+                COinc_i  <= '1';  -- incrément du PC ici
                 RI2B_i   <= '1';
                 
             when DECODE =>
@@ -127,7 +127,7 @@ begin
                 RI2B_i    <= '1';
                 if opcode = "0000" then
                     -- instruction MOV
-                    RI2B_i    <= '1';
+--                    RI2B_i    <= '1';
                 elsif opcode = "0001" then
                     -- instruction ALU
                     dest_i   <= "1011";  -- registre destination
@@ -140,8 +140,8 @@ begin
                 elsif opcode = "0010" then
                     -- instruction MVI
                     source_i <= "0000";
-                    RI_MVI2B_i      <= '1';
-                elsif opcode = "0011" then
+--                    RI_MVI2B_i      <= '1';
+                 elsif opcode = "0011" then
                     -- instruction MVZ
                     test_Z_i <= '1';
                 elsif opcode = "0100" then
@@ -185,7 +185,7 @@ begin
                 
             when PAUSE   =>
                 if continue = '1' then 
-                    next_state <= EXECUTE;
+                    next_state <= LOAD;
                 else
                     next_state <= PAUSE;
                 end if;
