@@ -107,8 +107,8 @@ begin
         test_Z_i     <= '0';
         test_NZ_i    <= '0';
         opcode <= instr(15 downto 12);    -- extraction du code opération
-        source_i <= instr(7 downto 4);
-        dest_i   <= instr(3 downto 0);
+--        source_i <= "0000";
+--        dest_i   <= "0000";
         op_i <= (others => '0');
 
         case state is
@@ -119,6 +119,9 @@ begin
                 B2CO_i   <= '1';
                 COinc_i  <= '1';  -- incrément du PC ici
                 RI2B_i   <= '1';
+                E_alu_i  <= '0';
+                source_i <= instr(7 downto 4);
+                dest_i   <= instr(3 downto 0);
                 
             when DECODE =>
                 RIload_i  <= '1';
@@ -140,25 +143,34 @@ begin
                 elsif opcode = "0010" then
                     -- instruction MVI
                     source_i <= "0000";
---                    RI_MVI2B_i      <= '1';
+                    RI_MVI2B_i      <= '1';
                  elsif opcode = "0011" then
                     -- instruction MVZ
                     test_Z_i <= '1';
                 elsif opcode = "0100" then
                     -- instruction MNZ
-                    test_NZ_i <= '1';
+                    test_NZ_i   <= '1';
+                elsif opcode    <= "0101" then
+                    -- instruction MVIZ
+                    source_i    <= "0000";
+                    RI_MVI2B_i  <= '1';
+                    test_Z_i    <= '1';
+                elsif opcode <= "0110" then
+                    -- instruction MVINZ
+                    source_i    <= "0000";
+                    RI_MVI2B_i  <= '1';
+                    test_NZ_i   <= '1';
                 end if;
                                           
             when EXECUTE =>
                 RI2B_i    <= '1';
-                RIload_i  <= '0';
+                RIload_i  <= '1';
                 COinc_i   <= '0';
                 B2CO_i    <= '0';
-                
-                if opcode = "0010" then
-                    RI_MVI2B_i <= '1';
-                end if;
-                                
+--                RI_MVI2B_i <= '1';
+                source_i <= "0000";
+                dest_i   <= "0000";
+        
             when PAUSE =>
 --                -- On reste bloqué tant que continue = '0'
 

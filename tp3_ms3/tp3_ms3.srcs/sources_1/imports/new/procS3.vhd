@@ -61,7 +61,6 @@ architecture Behavioral of procS3 is
     signal or16 : std_logic;
     signal S : std_logic;
     signal opcode : std_logic_vector(3 downto 0) := (others => '0');
-    signal decode_dest_out : std_logic_vector(15 downto 0);
 
 begin
 
@@ -104,16 +103,10 @@ begin
     decode_dest: entity work.D4_16E
         port map (
             A => dest_decode,
-            E => '1',
-            D => decode_dest_out
+            E => S,
+            D => B2R
         );
     
-    -- condition combinatoire
-    B2R <= (others => '0') when 
-             ((opcode = "0011" and S = '0') or  -- MVZ non validé
-              (opcode = "0100" and S = '0'))    -- MNZ non validé
-           else decode_dest_out;
-
     aluS3: entity work.alu
         port map (
             A  => alu_a,           -- opérande 1
@@ -261,7 +254,7 @@ begin
             d       => alu_result,
             q       => bu,
             qinside => a,
-            B2R     => B2R(11),
+            B2R     => E_alu,
             R2B     => R2B(11),
             clk     => clk
         );

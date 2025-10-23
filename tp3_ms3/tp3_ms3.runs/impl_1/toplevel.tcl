@@ -123,7 +123,6 @@ set ACTIVE_STEP init_design
 set rc [catch {
   create_msg_db init_design.pb
   set_param chipscope.maxJobs 1
-  set_param xicom.use_bs_reader 1
 OPTRACE "create in-memory project" START { }
   create_project -in_memory -part xc7a35tcpg236-1
   set_property board_part digilentinc.com:basys3:part0:1.1 [current_project]
@@ -138,7 +137,7 @@ OPTRACE "set parameters" START { }
 OPTRACE "set parameters" END { }
 OPTRACE "add files" START { }
   add_files -quiet /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.runs/synth_1/toplevel.dcp
-  read_ip -quiet /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/ip/dist_mem_gen_0/dist_mem_gen_0.xci
+  read_ip -quiet /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/ip/dist_mem_gen_0_1/dist_mem_gen_0.xci
 OPTRACE "read constraints: implementation" START { }
   read_xdc /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc
 OPTRACE "read constraints: implementation" END { }

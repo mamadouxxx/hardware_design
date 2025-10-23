@@ -34,13 +34,12 @@ use IEEE.STD_LOGIC_unsigned.ALL;
 --use UNISIM.VComponents.all;
 
 entity alu is
-    Port (
-        clk : in std_logic ;
-        enableALU   :in std_logic;
-        A           : in STD_LOGIC_VECTOR (15 downto 0);
-        B           : in STD_LOGIC_VECTOR (15 downto 0);
-        op          : in STD_LOGIC_VECTOR (3 downto 0);
-        S           : out STD_LOGIC_VECTOR (15 downto 0));
+    Port ( clk : in std_logic ;
+            enableALU :in std_logic;
+            A : in STD_LOGIC_VECTOR (15 downto 0);
+           B : in STD_LOGIC_VECTOR (15 downto 0);
+           op : in STD_LOGIC_VECTOR (3 downto 0);
+           S : out STD_LOGIC_VECTOR (15 downto 0));
 end alu;
 
 architecture Behavioral of alu is
@@ -54,7 +53,6 @@ architecture Behavioral of alu is
 
 --signal Erdm :std_logic;
 --signal valrdm : std_logic_vector (15 downto 0);
-signal alu_result : std_logic_vector(15 downto 0);
 
 begin
 --my_rdm : rdm  port map (
@@ -65,23 +63,26 @@ begin
             
 --erdm <= '1' when op ="1010" else '0';
 
-    with op select 
-        alu_result <= A - B - 1 when "0000",
-            A + B when "0001",
-            A - B  when "0010",
-            A + B + 1 when "0011",
-            not A when "0100",
-            A and B when "0101",
-            A or B  when "0110",
-            A + 1 when "0111",
-            (Not A  ) + 1 when "1000",
-            B(7 downto  0) & A(7 downto 0 )  when "1001",
-            A when "1010",
-    --        valrdm when "1011",
-            
-            x"0000" when others;
-            
-    -- sortie conditionnée par enableALU (E_alu)
-    S <= alu_result when enableALU = '1' else (others => '0');
-   
+with op select 
+    S <= A - B - 1 when "0000",
+        A + B when "0001",
+        A - B  when "0010",
+        A + B + 1 when "0011",
+        not A when "0100",
+        A and B when "0101",
+        A or B  when "0110",
+        A + 1 when "0111",
+        (Not A  ) + 1 when "1000",
+        B(7 downto  0) & A(7 downto 0 )  when "1001",
+        A when "1010",
+--        valrdm when "1011",
+        
+        x"0000" when others;
+        
+        
+        
+        
+
+
+
 end Behavioral;

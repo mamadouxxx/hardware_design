@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 -----------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2021.1 (lin64) Build 3247384 Thu Jun 10 19:36:07 MDT 2021
-| Date         : Mon Oct 13 09:32:44 2025
+| Date         : Thu Oct 23 15:09:30 2025
 | Host         : b04p9 running 64-bit Ubuntu 24.04.3 LTS
 | Command      : report_utilization -file toplevel_utilization_synth.rpt -pb toplevel_utilization_synth.pb
 | Design       : toplevel
@@ -33,9 +33,9 @@ Table of Contents
 | Slice LUTs*             |  309 |     0 |          0 |     20800 |  1.49 |
 |   LUT as Logic          |  309 |     0 |          0 |     20800 |  1.49 |
 |   LUT as Memory         |    0 |     0 |          0 |      9600 |  0.00 |
-| Slice Registers         |  294 |     0 |          0 |     41600 |  0.71 |
-|   Register as Flip Flop |  294 |     0 |          0 |     41600 |  0.71 |
-|   Register as Latch     |    0 |     0 |          0 |     41600 |  0.00 |
+| Slice Registers         |  304 |     0 |          0 |     41600 |  0.73 |
+|   Register as Flip Flop |  296 |     0 |          0 |     41600 |  0.71 |
+|   Register as Latch     |    8 |     0 |          0 |     41600 |  0.02 |
 | F7 Muxes                |    8 |     0 |          0 |     16300 |  0.05 |
 | F8 Muxes                |    0 |     0 |          0 |      8150 |  0.00 |
 +-------------------------+------+-------+------------+-----------+-------+
@@ -55,9 +55,9 @@ Table of Contents
 | 0     |            _ |       Reset |            - |
 | 0     |          Yes |           - |            - |
 | 0     |          Yes |           - |          Set |
-| 0     |          Yes |           - |        Reset |
+| 8     |          Yes |           - |        Reset |
 | 0     |          Yes |         Set |            - |
-| 294   |          Yes |       Reset |            - |
+| 296   |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -149,17 +149,18 @@ Table of Contents
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     |  294 |        Flop & Latch |
-| LUT6     |  167 |                 LUT |
-| LUT2     |   76 |                 LUT |
-| LUT4     |   63 |                 LUT |
+| FDRE     |  296 |        Flop & Latch |
+| LUT6     |  161 |                 LUT |
+| LUT2     |   80 |                 LUT |
+| LUT4     |   50 |                 LUT |
+| LUT5     |   32 |                 LUT |
 | OBUF     |   27 |                  IO |
-| LUT5     |   21 |                 LUT |
 | CARRY4   |   20 |          CarryLogic |
+| LUT3     |   19 |                 LUT |
 | IBUF     |   18 |                  IO |
-| LUT3     |    9 |                 LUT |
 | MUXF7    |    8 |               MuxFx |
-| LUT1     |    4 |                 LUT |
+| LDCE     |    8 |        Flop & Latch |
+| LUT1     |    3 |                 LUT |
 | BUFG     |    1 |               Clock |
 +----------+------+---------------------+
 

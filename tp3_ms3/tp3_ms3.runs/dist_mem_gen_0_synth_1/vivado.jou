@@ -1,24 +1,12 @@
 #-----------------------------------------------------------
-# Vivado v2024.2 (64-bit)
-# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
-# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
-# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-# Start of session at: Tue Oct 21 22:48:45 2025
-# Process ID         : 19156
-# Current directory  : C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.runs/dist_mem_gen_0_synth_1
-# Command line       : vivado.exe -log dist_mem_gen_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source dist_mem_gen_0.tcl
-# Log file           : C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.runs/dist_mem_gen_0_synth_1/dist_mem_gen_0.vds
-# Journal file       : C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.runs/dist_mem_gen_0_synth_1\vivado.jou
-# Running On         : LAPTOP-RU5MPQFG
-# Platform           : Windows Server 2016 or Windows 10
-# Operating System   : 26200
-# Processor Detail   : AMD Ryzen 5 5500U with Radeon Graphics         
-# CPU Frequency      : 2096 MHz
-# CPU Physical cores : 6
-# CPU Logical cores  : 12
-# Host memory        : 16468 MB
-# Swap memory        : 6174 MB
-# Total Virtual      : 22643 MB
-# Available Virtual  : 12310 MB
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:07 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Thu Oct 23 14:38:07 2025
+# Process ID: 819276
+# Current directory: /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.runs/dist_mem_gen_0_synth_1
+# Command line: vivado -log dist_mem_gen_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source dist_mem_gen_0.tcl
+# Log file: /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.runs/dist_mem_gen_0_synth_1/dist_mem_gen_0.vds
+# Journal file: /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.runs/dist_mem_gen_0_synth_1/vivado.jou
 #-----------------------------------------------------------
 source dist_mem_gen_0.tcl -notrace

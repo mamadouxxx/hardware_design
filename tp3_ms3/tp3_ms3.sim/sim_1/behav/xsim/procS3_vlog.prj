@@ -1,6 +1,6 @@
 # compile verilog/system verilog design source files
 verilog xil_defaultlib  \
-"../../../../tp3_ms3.gen/sources_1/ip/dist_mem_gen_0/sim/dist_mem_gen_0.v" \
+"../../../../tp3_ms3.gen/sources_1/ip/dist_mem_gen_0_1/sim/dist_mem_gen_0.v" \
 
 # compile glbl module
 verilog xil_defaultlib "glbl.v"

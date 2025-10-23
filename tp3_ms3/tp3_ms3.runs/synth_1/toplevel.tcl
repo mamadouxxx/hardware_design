@@ -70,8 +70,6 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param chipscope.maxJobs 1
-set_param xicom.use_bs_reader 1
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a35tcpg236-1
 
@@ -88,23 +86,25 @@ set_property ip_output_repo /home/m2io/mamadulamarana.bah.etu/Documents/PESD/har
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-add_files /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/proc1.coe
-add_files /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/proc.coe
+add_files /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/tp3_ms3/proc1.coe
+add_files /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/tp3_ms3/proc.coe
+add_files /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/tp3_ms3/mystere.coe
+add_files /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/asm/fibo.coe
 read_vhdl -library xil_defaultlib {
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/new/D4_16E_src.vhd
   /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/E190.vhd
   /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/afficheur.vhd
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/new/alu.vhd
   /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/new/btn_pulse.vhd
+  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/x7seg.vhd
+  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/toplevel.vhd
+  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/new/D4_16E_src.vhd
+  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/new/alu.vhd
   /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/new/fsm_decode.vhd
   /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/new/registre_RI.vhd
   /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/register.vhd
   /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/procS3.vhd
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/x7seg.vhd
-  /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/toplevel.vhd
 }
-read_ip -quiet /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/ip/dist_mem_gen_0/dist_mem_gen_0.xci
-set_property used_in_implementation false [get_files -all /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.gen/sources_1/ip/dist_mem_gen_0/dist_mem_gen_0_ooc.xdc]
+read_ip -quiet /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/ip/dist_mem_gen_0_1/dist_mem_gen_0.xci
+set_property used_in_implementation false [get_files -all /home/m2io/mamadulamarana.bah.etu/Documents/PESD/hardware_design/tp3_ms3/tp3_ms3.gen/sources_1/ip/dist_mem_gen_0_1/dist_mem_gen_0_ooc.xdc]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
