@@ -109,6 +109,8 @@ foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
 read_xdc C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc
 set_property used_in_implementation false [get_files C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/constrs_1/imports/Downloads/Basys3_Master.xdc]
 
+read_xdc dont_touch.xdc
+set_property used_in_implementation false [get_files dont_touch.xdc]
 set_param ips.enableIPCacheLiteLoad 1
 close [open __synthesis_is_running__ w]
 
