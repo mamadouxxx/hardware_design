@@ -12,8 +12,20 @@ s/MINZ/6/
 s/ADD/1100/
 s/ADDC/1300/
 s/AND/1500/
+s/OR/1600/
 s/INC/1700/
+s/SUBC/1000/
+s/SUB/1200/
+s/RDM/7/
 s/PAUSE/F000/
+s/CPL2/1800/
+s/CONCAT/1900/
+s/ID/1A00/
+s/READ/7000/
+s/WRITE/7100/
+s/PUSHI/9/
+s/PUSH/80/
+s/POP/A00/
 s/R1/1/
 s/R2/2/
 s/R3/3/
@@ -26,7 +38,7 @@ s/RSRC1/9/
 s/RSRC2/A/
 s/RDEST/B/
 s/RAM/C/
-s/RDM/D/
+s/RRDM/D/
 s/CO/E/
 s/RI/F/
 s/ //g

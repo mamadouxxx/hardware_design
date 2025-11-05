@@ -90,6 +90,7 @@ begin
             source  <= source_i;
             dest    <= dest_i;
             
+            
         end if;
         
     end process;
@@ -106,9 +107,8 @@ begin
         E_alu_i      <= '0';
         test_Z_i     <= '0';
         test_NZ_i    <= '0';
+        
         opcode <= instr(15 downto 12);    -- extraction du code opération
---        source_i <= "0000";
---        dest_i   <= "0000";
         op_i <= (others => '0');
 
         case state is
@@ -120,54 +120,75 @@ begin
                 COinc_i  <= '1';  -- incrément du PC ici
                 RI2B_i   <= '1';
                 E_alu_i  <= '0';
-                source_i <= instr(7 downto 4);
-                dest_i   <= instr(3 downto 0);
-                
+                                
             when DECODE =>
-                RIload_i  <= '1';
-                B2CO_i    <= '0';
+                RIload_i  <= '0';
                 COinc_i   <= '0'; 
                 RI2B_i    <= '1';
+                
+                if dest_i <= "1110" then
+                    B2CO_i <= '1';
+                else
+                    B2CO_i <= '0';
+                end if;
+                
+                -- instruction MOV
                 if opcode = "0000" then
-                    -- instruction MOV
---                    RI2B_i    <= '1';
+                    source_i <= instr(7 downto 4);
+                    dest_i   <= instr(3 downto 0);
+                    
+                -- instruction ALU
                 elsif opcode = "0001" then
-                    -- instruction ALU
+                    source_i <= instr(7 downto 4);
                     dest_i   <= "1011";  -- registre destination
                     op_i     <= instr(11 downto 8); -- code ALU
                     E_alu_i <=  '1';
+                    
+                    -- dest_i <= "1101" si dest est reg RDM
+                    
+                -- instruction PAUSE
                 elsif opcode = "1111" then
-                    -- instruction PAUSE
                     COinc_i  <= '0';  -- ne pas avancer le PC
-                    B2CO_i   <= '0';                
+                    B2CO_i <= '0';
+                    
+                -- instruction MVI
                 elsif opcode = "0010" then
-                    -- instruction MVI
                     source_i <= "0000";
+                    dest_i   <= instr(3 downto 0);
                     RI_MVI2B_i      <= '1';
-                 elsif opcode = "0011" then
-                    -- instruction MVZ
+                    
+                -- instruction MVZ
+                elsif opcode = "0011" then
+                    source_i <= instr(7 downto 4);
+                    dest_i   <= instr(3 downto 0);
                     test_Z_i <= '1';
+                
+                -- instruction MNZ
                 elsif opcode = "0100" then
-                    -- instruction MNZ
+                    source_i <= instr(7 downto 4);
+                    dest_i   <= instr(3 downto 0);
                     test_NZ_i   <= '1';
+                
+                -- instruction MVIZ
                 elsif opcode    <= "0101" then
-                    -- instruction MVIZ
                     source_i    <= "0000";
+                    dest_i   <= instr(3 downto 0);
                     RI_MVI2B_i  <= '1';
                     test_Z_i    <= '1';
+                    
+                -- instruction MVINZ
                 elsif opcode <= "0110" then
-                    -- instruction MVINZ
                     source_i    <= "0000";
+                    dest_i   <= instr(3 downto 0);
                     RI_MVI2B_i  <= '1';
-                    test_NZ_i   <= '1';
+                    test_NZ_i   <= '1';                
                 end if;
-                                          
+                                
             when EXECUTE =>
+                B2CO_i <= '0';
                 RI2B_i    <= '1';
-                RIload_i  <= '1';
+                RIload_i  <= '0';
                 COinc_i   <= '0';
-                B2CO_i    <= '0';
---                RI_MVI2B_i <= '1';
                 source_i <= "0000";
                 dest_i   <= "0000";
         
@@ -197,7 +218,7 @@ begin
                 
             when PAUSE   =>
                 if continue = '1' then 
-                    next_state <= LOAD;
+                    next_state <= EXECUTE;
                 else
                     next_state <= PAUSE;
                 end if;

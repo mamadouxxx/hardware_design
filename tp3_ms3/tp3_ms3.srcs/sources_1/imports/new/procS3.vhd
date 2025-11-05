@@ -60,7 +60,6 @@ architecture Behavioral of procS3 is
     signal test_Z, test_NZ, E_alu:  std_logic;
     signal or16 : std_logic;
     signal S : std_logic;
-    signal opcode : std_logic_vector(3 downto 0) := (others => '0');
 
 begin
 
@@ -72,9 +71,7 @@ begin
     S <= (test_Z and (not or16))    or   -- résultat = 0 et instruction MZ
          (test_NZ and or16)         or          -- résultat ≠ 0 et instruction MNZ
          (not(test_Z or test_NZ));
-    
-    opcode <= instr_reg(15 downto 12);    -- extraction du code opération
-    
+        
     fsm_decode: entity work.fsm_decode
         port map (
             clk     => clk,
@@ -271,8 +268,8 @@ begin
         );
 
     -- Registre CO (compteur ordinal / program counter) R14
-   Conext <= bu  when B2R(13) ='1' else
-          COvalue + 1  when COinc ='1'else
+   Conext <= bu  when B2R(14) ='1' else
+          COvalue + 1  when COinc ='1' else
           COvalue;
           
     CO: entity work.registre

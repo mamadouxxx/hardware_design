@@ -66,6 +66,7 @@ begin
     );
         
     led <= output1;
+--    led(0) <= continue_i;
     
     Inst_pause_pulse : btn_pulse
         port map (

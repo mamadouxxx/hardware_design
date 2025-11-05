@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="procS3_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="procS3" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="1,855.583 ns"></ZoomStartTime>
+      <ZoomEndTime time="1,980.884 ns"></ZoomEndTime>
+      <Cursor1Time time="1,960.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="202"></NameColumnWidth>
+      <ValueColumnWidth column_width="81"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="34" />
+   <wvobject fp_name="/procS3/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/clr" type="logic">
+      <obj_property name="ElementShortName">clr</obj_property>
+      <obj_property name="ObjectShortName">clr</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/continue" type="logic">
+      <obj_property name="ElementShortName">continue</obj_property>
+      <obj_property name="ObjectShortName">continue</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/Din" type="array">
+      <obj_property name="ElementShortName">Din[15:0]</obj_property>
+      <obj_property name="ObjectShortName">Din[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/Dout1" type="array">
+      <obj_property name="ElementShortName">Dout1[15:0]</obj_property>
+      <obj_property name="ObjectShortName">Dout1[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/Dout2" type="array">
+      <obj_property name="ElementShortName">Dout2[15:0]</obj_property>
+      <obj_property name="ObjectShortName">Dout2[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/bu" type="array">
+      <obj_property name="ElementShortName">bu[15:0]</obj_property>
+      <obj_property name="ObjectShortName">bu[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/B2R" type="array">
+      <obj_property name="ElementShortName">B2R[15:0]</obj_property>
+      <obj_property name="ObjectShortName">B2R[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/R2B" type="array">
+      <obj_property name="ElementShortName">R2B[15:0]</obj_property>
+      <obj_property name="ObjectShortName">R2B[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/COinc" type="logic">
+      <obj_property name="ElementShortName">COinc</obj_property>
+      <obj_property name="ObjectShortName">COinc</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/COnext" type="array">
+      <obj_property name="ElementShortName">COnext[15:0]</obj_property>
+      <obj_property name="ObjectShortName">COnext[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/COvalue" type="array">
+      <obj_property name="ElementShortName">COvalue[15:0]</obj_property>
+      <obj_property name="ObjectShortName">COvalue[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/Rom_bus" type="array">
+      <obj_property name="ElementShortName">Rom_bus[15:0]</obj_property>
+      <obj_property name="ObjectShortName">Rom_bus[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/src_decode" type="array">
+      <obj_property name="ElementShortName">src_decode[3:0]</obj_property>
+      <obj_property name="ObjectShortName">src_decode[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/dest_decode" type="array">
+      <obj_property name="ElementShortName">dest_decode[3:0]</obj_property>
+      <obj_property name="ObjectShortName">dest_decode[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/instr_reg" type="array">
+      <obj_property name="ElementShortName">instr_reg[15:0]</obj_property>
+      <obj_property name="ObjectShortName">instr_reg[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/fsm_decode/state" type="other">
+      <obj_property name="ElementShortName">state</obj_property>
+      <obj_property name="ObjectShortName">state</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/fsm_decode/next_state" type="other">
+      <obj_property name="ElementShortName">next_state</obj_property>
+      <obj_property name="ObjectShortName">next_state</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/S" type="logic">
+      <obj_property name="ElementShortName">S</obj_property>
+      <obj_property name="ObjectShortName">S</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/alu_result" type="array">
+      <obj_property name="ElementShortName">alu_result[15:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_result[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/RIload" type="logic">
+      <obj_property name="ElementShortName">RIload</obj_property>
+      <obj_property name="ObjectShortName">RIload</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/Ri2B" type="logic">
+      <obj_property name="ElementShortName">Ri2B</obj_property>
+      <obj_property name="ObjectShortName">Ri2B</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/B2CO" type="logic">
+      <obj_property name="ElementShortName">B2CO</obj_property>
+      <obj_property name="ObjectShortName">B2CO</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/B2R7seg" type="logic">
+      <obj_property name="ElementShortName">B2R7seg</obj_property>
+      <obj_property name="ObjectShortName">B2R7seg</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/alu_op" type="array">
+      <obj_property name="ElementShortName">alu_op[3:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_op[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/alu_a" type="array">
+      <obj_property name="ElementShortName">alu_a[15:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_a[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/alu_b" type="array">
+      <obj_property name="ElementShortName">alu_b[15:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_b[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/RI_MVI2B" type="logic">
+      <obj_property name="ElementShortName">RI_MVI2B</obj_property>
+      <obj_property name="ObjectShortName">RI_MVI2B</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/a" type="array">
+      <obj_property name="ElementShortName">a[15:0]</obj_property>
+      <obj_property name="ObjectShortName">a[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/test_Z" type="logic">
+      <obj_property name="ElementShortName">test_Z</obj_property>
+      <obj_property name="ObjectShortName">test_Z</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/test_NZ" type="logic">
+      <obj_property name="ElementShortName">test_NZ</obj_property>
+      <obj_property name="ObjectShortName">test_NZ</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/E_alu" type="logic">
+      <obj_property name="ElementShortName">E_alu</obj_property>
+      <obj_property name="ObjectShortName">E_alu</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/or16" type="logic">
+      <obj_property name="ElementShortName">or16</obj_property>
+      <obj_property name="ObjectShortName">or16</obj_property>
+   </wvobject>
+   <wvobject fp_name="/procS3/aluS3/Erdm" type="logic">
+      <obj_property name="ElementShortName">Erdm</obj_property>
+      <obj_property name="ObjectShortName">Erdm</obj_property>
+   </wvobject>
+</wave_config>
