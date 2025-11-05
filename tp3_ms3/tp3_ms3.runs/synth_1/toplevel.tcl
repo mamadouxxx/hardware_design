@@ -79,7 +79,7 @@ add_files C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imp
 add_files C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/tp3_ms3/proc.coe
 add_files C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/tp3_ms3/mystere.coe
 add_files C:/Users/mamad/INFO/hardware_design/tp3_ms3/asm/fibo.coe
-add_files c:/Users/mamad/INFO/hardware_design/tp3_ms3/asm/random.coe
+add_files C:/Users/mamad/INFO/hardware_design/tp3_ms3/asm/random.coe
 read_vhdl -library xil_defaultlib {
   C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/E190.vhd
   C:/Users/mamad/INFO/hardware_design/tp3_ms3/tp3_ms3.srcs/sources_1/imports/new/afficheur.vhd

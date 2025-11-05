@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
-| Date             : Wed Nov  5 18:12:59 2025
+| Date             : Thu Nov  6 00:45:32 2025
 | Host             : LAPTOP-RU5MPQFG running 64-bit major release  (build 9200)
 | Command          : report_power -file toplevel_power_routed.rpt -pb toplevel_power_summary_routed.pb -rpx toplevel_power_routed.rpx
 | Design           : toplevel
@@ -53,12 +53,12 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.001 |        3 |       --- |             --- |
-| Slice Logic    |    <0.001 |      684 |       --- |             --- |
-|   LUT as Logic |    <0.001 |      281 |     20800 |            1.35 |
+| Slice Logic    |    <0.001 |      683 |       --- |             --- |
+|   LUT as Logic |    <0.001 |      280 |     20800 |            1.35 |
 |   Register     |    <0.001 |      302 |     41600 |            0.73 |
 |   CARRY4       |    <0.001 |       20 |      8150 |            0.25 |
 |   Others       |     0.000 |       28 |       --- |             --- |
-| Signals        |    <0.001 |      592 |       --- |             --- |
+| Signals        |    <0.001 |      593 |       --- |             --- |
 | I/O            |     0.012 |       45 |       106 |           42.45 |
 | Static Power   |     0.072 |          |           |                 |
 | Total          |     0.086 |          |           |                 |

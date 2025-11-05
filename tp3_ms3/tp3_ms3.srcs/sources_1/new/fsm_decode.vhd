@@ -44,6 +44,7 @@ entity fsm_decode is
         op              : out std_logic_vector(3 downto 0);  -- numéro de fonction ALU
         source          : out std_logic_vector(3 downto 0);
         dest            : out std_logic_vector(3 downto 0);
+--        st              : out std_logic;
         test_Z, test_NZ, E_alu: out  std_logic
     );
 end fsm_decode;
@@ -70,6 +71,8 @@ signal RI_MVI2B_i             : std_logic;
 signal opcode               : std_logic_vector(3 downto 0);
 signal E_alu_i, test_Z_i, test_NZ_i : std_logic;
 
+--signal st_i     : std_logic;
+
 begin
 
     -- Synchronous process: updates state and outputs
@@ -89,6 +92,7 @@ begin
             test_NZ <= test_NZ_i;
             source  <= source_i;
             dest    <= dest_i;
+--            st      <= st_i;
             
             
         end if;
@@ -125,13 +129,12 @@ begin
                 RIload_i  <= '0';
                 COinc_i   <= '0'; 
                 RI2B_i    <= '1';
-                
-                if dest_i <= "1110" then
-                    B2CO_i <= '1';
-                else
-                    B2CO_i <= '0';
-                end if;
-                
+                RI_MVI2B_i <= '0';
+                E_alu_i   <= '0';
+                test_Z_i  <= '0';
+                test_NZ_i <= '0';
+                B2CO_i    <= '0';
+                            
                 -- instruction MOV
                 if opcode = "0000" then
                     source_i <= instr(7 downto 4);
@@ -170,20 +173,24 @@ begin
                     test_NZ_i   <= '1';
                 
                 -- instruction MVIZ
-                elsif opcode    <= "0101" then
+                elsif opcode = "0101" then
                     source_i    <= "0000";
                     dest_i   <= instr(3 downto 0);
                     RI_MVI2B_i  <= '1';
                     test_Z_i    <= '1';
                     
                 -- instruction MVINZ
-                elsif opcode <= "0110" then
+                elsif opcode = "0110" then
                     source_i    <= "0000";
                     dest_i   <= instr(3 downto 0);
                     RI_MVI2B_i  <= '1';
                     test_NZ_i   <= '1';                
                 end if;
-                                
+                
+                if instr(3 downto 0) = "1110" then
+                    B2CO_i <= '1';
+                end if;
+                               
             when EXECUTE =>
                 B2CO_i <= '0';
                 RI2B_i    <= '1';
